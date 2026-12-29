@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "dependencies": {
+    "@fontsource/reenie-beanie": "6.0.0",
+    "@fontsource/homemade-apple": "6.0.0",
+    "@fontsource/caveat": "6.0.1",
+    "@fontsource/dancing-script": "6.0.1",
+    "@fontsource/im-fell-english": "6.0.0",
+    "@fontsource/petit-formal-script": "6.0.0",
+    "leaflet": "1.9.4"
+  }
+}

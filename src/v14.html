@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#07090f">
+<title>Schattenakte Gronau</title>
+<style>
+:root{--bg:#07090f;--card:rgba(20,25,38,.82);--line:rgba(212,175,106,.25);--gold:#d4af6a;--gold2:#f6dca0;--txt:#e9e6df;--mut:#8d93a5;--red:#d9534f;--ok:#6fd3a5}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100%}
+body{overflow-x:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 20%,transparent 30%,#000b 100%);z-index:0}
+#app{position:relative;z-index:1;max-width:480px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px 40px;min-height:100vh}
+.scr>*{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+.scr>*:nth-child(2){animation-delay:.08s}.scr>*:nth-child(3){animation-delay:.16s}.scr>*:nth-child(4){animation-delay:.24s}.scr>*:nth-child(5){animation-delay:.32s}.scr>*:nth-child(n+6){animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(24px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+h1{font:700 46px/1.05 Georgia,"Times New Roman",serif;text-align:center;letter-spacing:2px;background:linear-gradient(100deg,#8a6a2f 20%,var(--gold2) 45%,#8a6a2f 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .9s both,shine 5s linear infinite!important}
+@keyframes shine{to{background-position:-250% 0}}
+h2{font:700 26px/1.2 Georgia,serif;color:var(--gold2);margin:6px 0 12px}
+.kick{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 40px #0008}
+.mut{color:var(--mut);font-size:14px}.ctr{text-align:center}
+button{font:600 16px system-ui,sans-serif;border:0;border-radius:14px;padding:15px 18px;width:100%;margin-top:10px;cursor:pointer;color:#1a1305;background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#a9823f);box-shadow:0 6px 24px #d4af6a33;transition:transform .12s,filter .2s}
+button:active{transform:scale(.96)}button:disabled{filter:grayscale(1) brightness(.5);cursor:default}
+button.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+.bar{display:flex;gap:6px;margin-bottom:16px}.bar i{flex:1;height:4px;border-radius:4px;background:#ffffff18}.bar i.on{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.seal{width:170px;height:170px;margin:30px auto 20px;display:block;filter:drop-shadow(0 0 25px #d4af6a66);animation:float 5s ease-in-out infinite!important}
+@keyframes float{50%{transform:translateY(-10px) rotate(3deg)}}
+.radar{width:250px;height:250px;margin:8px auto;border-radius:50%;position:relative;overflow:hidden;border:1px solid var(--gold);background:repeating-radial-gradient(circle,transparent 0 40px,#d4af6a30 41px 42px)}
+.radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#d4af6a66,transparent 80deg);animation:spin 2.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dist{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 40px Georgia,serif;text-shadow:0 0 14px #000}
+.dist small{font:13px system-ui;color:var(--mut)}
+.cam{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line);margin:12px 0}
+.cam video,.cam img{width:100%;height:100%;object-fit:cover;display:block}
+.cam b{position:absolute;width:34px;height:34px;border:3px solid var(--gold2)}
+.cam b:nth-of-type(1){top:14px;left:14px;border-right:0;border-bottom:0}.cam b:nth-of-type(2){top:14px;right:14px;border-left:0;border-bottom:0}.cam b:nth-of-type(3){bottom:14px;left:14px;border-right:0;border-top:0}.cam b:nth-of-type(4){bottom:14px;right:14px;border-left:0;border-top:0}
+.scan .beam{position:absolute;left:0;right:0;height:3px;background:var(--gold2);box-shadow:0 0 30px 12px #d4af6a88;animation:beam 1.2s ease-in-out infinite alternate}
+@keyframes beam{from{top:5%}to{top:94%}}
+.wheel{display:block;margin:auto;width:280px;height:280px;touch-action:none;cursor:grab}
+.code{font:700 24px ui-monospace,Menlo,monospace;letter-spacing:4px;text-align:center;margin:8px 0;word-break:break-word}
+.dials{display:flex;gap:18px;justify-content:center}
+.dial{text-align:center;width:72px}.dial button{padding:8px}
+.dial div{font:700 56px Georgia,serif;color:var(--gold2);animation:flip .25s}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}}
+.sus{cursor:pointer;transition:border-color .2s,transform .2s}.sus.sel{border-color:var(--gold2);box-shadow:0 0 24px #d4af6a55;transform:scale(1.02)}
+.opt{display:block;width:100%;text-align:left;background:#ffffff0a;color:var(--txt);border:1px solid var(--line);box-shadow:none;font-weight:400}
+.opt.sel{border-color:var(--gold2);background:#d4af6a26}
+.shake{animation:shake .4s!important}@keyframes shake{25%{transform:translateX(-10px)}50%{transform:translateX(9px)}75%{transform:translateX(-5px)}}
+.stamp{display:inline-block;border:4px solid var(--ok);color:var(--ok);border-radius:10px;padding:6px 18px;font:800 26px Georgia,serif;letter-spacing:4px;transform:rotate(-8deg);animation:stamp .5s .2s cubic-bezier(.2,2,.4,1) both!important}
+@keyframes stamp{from{transform:scale(3) rotate(10deg);opacity:0}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,150%);background:#1b2133;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:5;width:min(90%,440px);text-align:center;transition:.35s;opacity:0}
+#toast.on{transform:translate(-50%,0);opacity:1}
+details{margin-top:22px}summary{color:var(--mut);font-size:13px;cursor:pointer;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#nb{position:fixed;right:14px;bottom:14px;z-index:4;width:auto;padding:12px 16px}
+#app{padding-bottom:100px}
+dialog{background:#0d111d;color:var(--txt);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(92%,460px);max-height:85vh;margin:auto}dialog::backdrop{background:#000c}
+.clocks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.clk{width:30%;background:none;box-shadow:none;padding:2px;color:var(--mut)}.clk svg{width:100%;display:block}.clk small{font-size:11px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 14px}.row>span:first-child{flex:1}.mv{display:flex;gap:4px}.mv button{margin:0;padding:8px 11px;width:auto}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#0b0e17;color:var(--gold2);font:700 20px ui-monospace,monospace;text-align:center;text-transform:uppercase}
+.ledger{font-size:14px}
+button:disabled{filter:grayscale(1) brightness(.5)!important}.clk strong{display:block;font:700 20px Georgia,serif;color:var(--gold2)}.clk small{display:block}
+.conf{display:flex;gap:12px;align-items:center}.conf small{display:block;color:var(--gold2);font-weight:700;font-size:12px}.find{width:44px;flex:none;text-align:center;font-size:24px}
+.who{margin-top:16px;font-weight:700;color:var(--gold2)}.tabs{display:flex;gap:8px;margin-top:8px}.ph,.link{display:flex;gap:10px;align-items:center}.link{margin-top:10px;font-size:14px}.rel{margin-top:10px;color:var(--gold2)}dialog ul{margin:8px 0 0 18px}
+.think{font:italic 16px/1.6 Georgia,serif;border-left:3px solid var(--gold)}.docs{display:flex;flex-wrap:wrap;gap:8px}.docs button{width:auto;margin:0;padding:10px 14px;font-size:14px}.paper p{margin:10px 0}.tabs button{padding:12px 4px;font-size:14px}dialog details.card{margin:14px 0}dialog summary{font-size:16px;color:var(--gold2);text-align:left}
+#news{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;translate:-50% 0;z-index:6;width:min(92%,440px);margin:0;text-align:left;background:#1b2133;color:var(--txt);border:1px solid var(--gold);box-shadow:0 8px 30px #000a,0 0 24px #d4af6a55;animation:news .5s cubic-bezier(.2,1.6,.4,1)}#news[hidden]{display:none}#news small{display:block;color:var(--gold2)}#news .tap{color:var(--mut);font-weight:400}@keyframes news{from{transform:translateY(-140%);opacity:0}}
+#pts{text-align:right;font-size:13px;color:var(--gold2);margin:-8px 0 8px}
+#scene{position:fixed;inset:-12px;z-index:0;pointer-events:none}#scene .layer{position:absolute;inset:0;animation:fade 1.4s both}#scene svg{width:100%;height:100%;display:block}
+#scene:after{content:"";position:absolute;inset:0;background:linear-gradient(#07090f11 0,#07090f22 40%,#07090fcc 68%,#07090ff2)}
+@keyframes fade{from{opacity:0;transform:scale(1.08)}}
+.vista{height:270px}.vista.small{height:80px}.card{background:rgba(13,17,30,.84)}h2{text-shadow:0 2px 12px #000}
+.star{animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}.flicker{animation:fl 3s steps(6) infinite}@keyframes fl{40%{opacity:.75}}
+.steam{animation:st 3s ease-in-out infinite}@keyframes st{50%{transform:translateY(-8px);opacity:.08}}.pend{transform-origin:358px 300px;animation:pd 2s ease-in-out infinite}@keyframes pd{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}
+.portrait{border-radius:50%;border:2px solid;flex:none;box-shadow:0 6px 20px #000a}.eyes{transform-origin:60px 60px;animation:blink 5s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}.breathe{animation:br 4s ease-in-out infinite}@keyframes br{50%{transform:translateY(1.2px)}}
+#cine{position:fixed;inset:0;z-index:8;background:#000;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s;cursor:pointer}#cine.on{opacity:1;visibility:visible;transition:opacity .2s}
+#cine svg{position:absolute;inset:0;width:100%;height:100%;animation:kb 5s ease-out both}@keyframes kb{from{transform:scale(1.18)}}#cine:before,#cine:after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000;z-index:2}#cine:before{top:0}#cine:after{bottom:0}
+#cine div{position:absolute;left:16px;right:16px;bottom:15vh;z-index:3;text-shadow:0 2px 14px #000,0 0 4px #000}#cine h1{font-size:36px;margin:8px 0;text-shadow:none;filter:drop-shadow(0 2px 10px #000) brightness(1.5)}
+#snd{position:fixed;left:14px;bottom:14px;z-index:4;width:auto;margin:0;padding:11px 14px;background:#141a2acc;border:1px solid var(--line);box-shadow:none}
+.scr{padding-bottom:90px!important}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<canvas id="fx"></canvas>
+<div id="cine" aria-live="polite"></div>
+<button id="snd" aria-label="Ton an oder aus">🔊</button>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<button id="news" aria-live="polite" hidden></button>
+<button id="nb" hidden>📓 Notizbuch</button>
+<dialog id="book"></dialog>
+<script>
+"use strict";
+// ---------- Orte: lat/lng = null -> vor Ort im Spielleiter-Menü setzen ----------
+const PL=[["Gedenkstein am Marktplatz",52.0844,9.7756],["Turm von St. Matthäi",52.0844,9.7756],["Stadtmuseum (Engelbrechten’scher Hof)",null,null],["Wachturm am Ende der Burgstraße",null,null],["Gedenkstein am Marktplatz",52.0844,9.7756],["Bürgermeisterhaus (Bockhof II), Junkernstraße 7",52.0856,9.7769],["Schäferhof, Am Schäferhof 8",null,null]];
+// Echte Ortsgeschichte je Station (Index wie PL)
+const HIST=["Auf dem Marktplatz an St. Matthäi erinnert ein Gedenkstein an den 700. Geburtstag der Stadt.","Der Kirchturm ist älter als die Kirche: Er war ursprünglich ein Wehrturm der Stadt.","Der Engelbrechten’sche Hof von 1590 ist das älteste erhaltene Gebäude der Stadt und heute das Stadtmuseum.","Der Wehrturm an der Burgstraße gehörte zur Befestigung und diente bis ins 19. Jahrhundert als Gefängnis.","Zurück am Markt, wo alles begann.","Das barocke Herrenhaus gehörte den Bock von Wülfingen. Heute sind hier Leinebücherei und Stadtarchiv.","Der Schäferhof war ein Hof für Burgmannen am Südwall. Sein Name kommt von einer späteren Schäferei."];
+const RADIUS=40;
+const WHO={nora:["Nora Thorn","Enkelin, 34","#7fa8c9"],milan:["Milan Korte","Lehrling, 22","#9fc38b"],hall:["Dr. Victor Hallmann","Sammler, 61","#c98a7f"],hedda:["Hedda Brandt","Nachbarin, 79","#c4a3d1"]};
+const T=(h,...p)=>({k:"text",h,p});
+const E=(id,title,text)=>({id,title,text});
+const STEPS=[
+// ===== Kapitel 1
+{k:"go",c:0,h:"Die stehenden Uhren",t:"Der Anruf kommt um 22.48 Uhr. „Er ist weg. Opa ist weg, und alle Uhren stehen.“ Nora Thorn trifft euch am Markt, ohne Mantel, mit Schnee im Haar."},
+T("Die Werkstatt","Elias Thorn, 84, Uhrmacher. Seit sechzig Jahren brennt bei ihm abends Licht, heute nicht. Die Hintertür steht offen. An den Wänden hängen einundvierzig Uhren, und jede zeigt 21.40 Uhr.","Sie hängen alle an einer Mutteruhr, einem mannshohen Kasten in der Ecke. Wer ihn öffnet, ohne den Riegel zu kennen, hält das ganze Haus an. Die Klappe steht offen. Das Fach dahinter ist leer.","Auf der Werkbank liegt ein Umschlag: „An die Detektei. Nicht an die Polizei. Noch nicht.“"),
+T("Der Brief","„Wenn ihr das lest, hat jemand gesucht, was ich seit 1962 verwahre. Damals wurde mein bester Freund Karl zum Dieb erklärt. Er ging fort und kam nie wieder. Ich habe geschwiegen, weil ich Angst hatte.","Ich bin zu alt für Angst. Fangt bei der Vitrine an. Was im Spiegel hängt, lügt. Der Rest sagt die Wahrheit, wenn man sie in der Reihenfolge liest, in der die Zeit vergeht. E. T.“"),
+{k:"talk",w:"nora",q:[["Wann bist du angekommen?","Um halb elf. Es schneite seit halb neun oder so. Zur Hintertür führte eine einzige frische Spur, rein und wieder raus. Vorne war nichts.",E("n1","Noras Ankunft","22.30 Uhr. Eine frische Spur im Schnee an der Hintertür.")],["Wem hast du davon erzählt?","Niemandem. Nur euch. Ich habe nicht einmal Mama angerufen.",E("n2","Nora schweigt","Nora hat niemandem außer der Detektei von der Werkstatt erzählt.")],["Hatte dein Opa Streit?","Mit Hallmann. Der will seit Wochen irgendein altes Kassenbuch kaufen. Und Hedda von nebenan … die ist lieb. Sie trinkt nur Kräutertee, Kaffee kommt ihr nicht ins Haus.",E("n3","Hedda und der Kaffee","Laut Nora trinkt Hedda nie Kaffee. Elias dagegen literweise.")]]},
+{k:"p",f:"clocks",ev:E("kelch","Das Wort der Vitrine","KELCH. Elias wollte, dass ihr euch dieses Wort merkt.")},
+{k:"p",f:"drawer",ev:E("foto","Foto aus der Schublade","Drei junge Leute 1961: Elias, Karl Brandt und ein gewisser Gerd. Zwischen ihnen der silberne Ratskelch.")},
+// ===== Kapitel 2
+{k:"go",c:1,h:"Die Besucher",t:"Auf der Rückseite des Fotos: „Unter dem Turm haben wir uns geschworen, nie zu lügen.“ Meinte Elias genau diesen Turm?"},
+{k:"choose"},
+{k:"talk",w:"milan",q:[["Wann warst du zuletzt in der Werkstatt?","Um sechs habe ich Feierabend gemacht. Danach war ich nicht mehr da. Den ganzen Abend zu Hause, gezockt.",E("m1","Milans Abend","„Um sechs Feierabend, danach nicht mehr da.“")],["Was weißt du über die Mutteruhr?","Den Riegel kennt nur der Meister. Ich durfte nie dran. Schade um die Uhren, alle auf zwanzig vor zehn stehen geblieben. Das dauert Tage, die neu zu stellen.",E("m2","Milan über die Uhren","„Schade um die Uhren, alle auf zwanzig vor zehn stehen geblieben.“")],["Brauchst du Geld?","Wer nicht? Die Miete. Aber ich würde den Alten nie beklauen.",E("m3","Milans Miete","Milan ist knapp bei Kasse.")]]},
+{k:"talk",w:"hall",q:[["Was wollten Sie heute bei Elias?","Ihm ein letztes Angebot machen. Er wurde laut, ich bin gegangen. Er blieb in seiner Werkstatt und schimpfte mir nach. Geschneit hat es da noch nicht.",E("h1","Hallmanns Besuch","Er ging vor dem Schnee. Elias war da noch in der Werkstatt.")],["Warum das Kassenbuch?","Lokalgeschichte. Mein Vater Gerd war damals Ratsschreiber, ein Ehrenmann. Ich möchte nicht, dass ein verwirrter Greis Märchen erzählt.",E("h2","Gerd Hallmann","Victors Vater war 1962 Ratsschreiber.")],["Kennen Sie Milan?","Den Jungen? Er hat mich eben nach Feuer gefragt. Davor haben wir nie ein Wort gewechselt.",E("h3","Kein Kontakt?","Hallmann will vor heute Abend nie ein Wort mit Milan gewechselt haben.")]]},
+{k:"p",f:"lie",ev:E("lie","Die erste Lüge","Milan war nach 21.40 Uhr in der Werkstatt oder weiß es von jemandem, der dort war.")},
+// ===== Kapitel 3
+{k:"go",c:5,h:"Das Archiv",t:"Milan wird blass und läuft davon. Um ihn zu verstehen, müsst ihr wissen, was 1962 geschah. Nora kennt jemanden mit Schlüssel zum Stadtarchiv."},
+{k:"p",f:"archive",ev:E("akte","Die Akte von 1962","Kelch verschwunden am 12. März. Verdächtigt: Karl Brandt. Aussage des Ratsschreibers: „Ich sah Brandt spät am Schrank.“ Name des Schreibers geschwärzt.")},
+{k:"go",c:2,h:"Der Abend",t:"Im Schatten des alten Hofs holt euch Hedda ein, eine Thermoskanne unter dem Arm. „Ihr stellt die falschen Fragen“, sagt sie."},
+{k:"talk",w:"hedda",q:[["Haben Sie Elias heute gesehen?","Er hat bei mir geklopft, nachdem dieser Hallmann endlich weg war. Da fiel noch keine einzige Flocke. Mehr sage ich nicht.",E("d1","Heddas Tür","Elias klopfte nach Hallmanns Besuch bei Hedda, noch vor dem Schnee.")],["Wonach riecht Ihre Kanne?","Nach … Kamille. Junge Leute haben keine Nase mehr. (Es riecht sehr deutlich nach Kaffee.)",E("d2","Die Thermoskanne","Hedda trägt frischen Kaffee mit sich.")],["Wer war Karl Brandt?","Mein großer Bruder. Er hat mir aus Bremen geschrieben, jedes Jahr. Einen Brief habe ich nie verstanden. Elias sagte, den Schlüssel dazu habe er in seiner Vitrine.",E("d3","Karls Schwester","Hedda ist Karls Schwester und besitzt seinen verschlüsselten Brief.")]]},
+{k:"p",f:"timeline",ev:E("tl","Der Abend","Hallmann → Elias geht zu Hedda → Schnee → Einbruch 21.40 → Nora. Der Einbrecher fand ein leeres Haus vor.")},
+{k:"p",f:"vigenere",ev:E("brief","Karls Brief","„Ich war es nicht. Lies das Schlüsselbuch. Gerd ging zweimal.“")},
+// ===== Kapitel 4
+{k:"go",c:6,h:"Das Kinderversteck",t:"Hedda faltet den Brief zusammen. „Als Jungen hatten Karl und Elias ein Versteck am Schäferhof. Wenn Elias etwas retten will, fängt er dort an.“"},
+{k:"p",f:"stones",ev:E("marke","Die Gepäckmarke","Aus dem Versteck am Schäferhof. Darauf in Elias’ Schrift: „Wo früher gewacht wurde.“")},
+{k:"go",c:3,h:"Das Schlüsselbuch",t:"Eine Gepäckmarke, eine Zeile: „Wo früher gewacht wurde.“ „Elias hat das Buch nie im Haus gehabt“, flüstert Hedda. „Er hat es dahin gebracht, wo früher gewacht wurde.“"},
+T("12. März 1962","Ein schmales Heft in Wachstuch. Wer den Ratsschrank öffnen wollte, musste den Schlüssel quittieren. Drei Menschen durften das: Karl, Gerd und der junge Elias.","Am Morgen des 13. März war der Kelch fort. Die Stadt brauchte einen Schuldigen und nahm den ohne Familie von Rang."),
+{k:"p",f:"ledger",ev:E("led","Das Schlüsselbuch","Nur Gerd Hallmann hatte den Schlüssel, nachdem der Kelch zuletzt gesehen wurde.")},
+T("Schritte auf dem Pflaster","Ihr lest die Zeile von 20.05 Uhr noch einmal laut: „Gerd holt den Schlüssel.“ Hinter euch knirscht Schnee.","Milan tritt ins Licht. Er ist euch vom Schäferhof gefolgt. „Ich sollte nachsehen, ob ihr etwas findet“, sagt er leise. Er starrt auf das Heft in eurer Hand. „Gerd? Darum geht es also? Mir hat er gesagt, es geht um eine alte Familiensache.“","Er sieht aus wie jemand, der gerade begriffen hat, wofür man ihn benutzt."),
+{k:"talk",w:"milan",q:[["Warst du heute Abend an der Mutteruhr?","… Ja. Er hat gesagt, ich soll nur ein Kassenbuch holen. Dreihundert Euro. Ich wusste, wie der Riegel klemmt. Aber das Fach war leer.",E("m4","Milans Geständnis","Milan öffnete für 300 Euro die Mutteruhr, um das Kassenbuch zu holen. Das Fach war leer.")],["Wer ist „er“?","Keinen Namen. Er hat gesagt: Wenn ich rede, steht morgen nur fest, dass ein Lehrling eingebrochen ist. Wem glaubt man dann, mir oder ihm?",null,0],["Was hat er dir über das Buch erzählt?","Dass es eigentlich in seine Familie gehört. Sein Vater habe jede Zeile darin selbst geschrieben.",E("m5","Der Auftraggeber","Milans Auftraggeber sagte, sein eigener Vater habe jede Zeile des Kassenbuchs geschrieben."),0]]},
+// ===== Kapitel 5
+{k:"go",c:4,h:"Die Anklage",t:"Mitternacht ist vorbei. Ihr habt Nora gebeten, alle an den Gedenkstein zu rufen, dorthin, wo eure Suche begonnen hat. Milan kommt, weil er nicht mehr allein damit sein will. Hedda will hören, was ihr über ihren Bruder wisst. Und Hallmann hat erfahren, dass ein altes Buch aufgetaucht ist. Bevor ihr etwas sagt, ordnet eure Notizen."},
+{k:"p",f:"accuse"},
+T("Heddas Küche","Als ihr fertig seid, bleibt es lange still. Dann hebt Milan den Kopf und nickt. Hedda zieht ihren Schal enger. „Kommt mit zu mir. Hier ist es zu kalt, und da wartet jemand.“","Dann geht Heddas Tür auf. Elias Thorn sitzt am Küchentisch, im Bademantel, eine Tasse Kaffee vor sich. „Ich wollte sehen, ob jemand für Karl sucht“, sagt er. Er legt das Kassenbuch auf den Tisch. In Gerds Schrift steht darin, an wen der Kelch verkauft wurde.","Hedda weint. Dann blättert sie weiter, und aus dem Buch fallen Schnipsel. Elias wird sehr still. „Die solltet ihr nicht finden“, sagt er."),
+{k:"p",f:"receipt",ev:E("qu","Die Quittung","Elias nahm 1962 Geld von Gerd und schwieg. Er wusste die ganze Zeit, dass Karl unschuldig war.")},
+{k:"verdict"}
+];
+const seal=`<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="g" cx=".35" cy=".3"><stop offset="0" stop-color="#fff0c4"/><stop offset=".6" stop-color="#c49a50"/><stop offset="1" stop-color="#5c4218"/></radialGradient></defs><circle cx="100" cy="100" r="92" fill="url(#g)"/><circle cx="100" cy="100" r="76" fill="none" stroke="#4a3412" stroke-width="3" stroke-dasharray="3 6"/><path d="M60 140V85h15V68h12v17h26V68h12v17h15v55h-28v-22a12 12 0 0 0-24 0v22z" fill="#4a3412"/><path d="M178 62l-16 8 20 6" fill="#07090f"/></svg>`;
+
+// ---------- Personen & Quellen ----------
+const at=f=>STEPS.findIndex(f);
+const INFO={...WHO,elias:["Elias Thorn","Uhrmacher, 84","#d4af6a"],karl:["Karl Brandt","Elias’ Jugendfreund","#8fb8b0"],gerd:["Gerd Hallmann","1961 ein junger Mann","#b0896f"]};
+Object.defineProperty(INFO.gerd,0,{get:()=>S?.notes.some(n=>n.id==="h2")?"Gerd Hallmann":"Gerd"});
+// Jeder Fakt: [Bedingung, Text]. Zahl = ab diesem Schritt, Text = sobald dieser Hinweis im Notizbuch steht.
+const PEOPLE=()=>{const nora=at(s=>s.w==="nora"),milan=at(s=>s.k==="choose"),hall=at(s=>s.w==="hall"),hedda=at(s=>s.w==="hedda"),brief=at(s=>s.h==="Der Brief");return[
+["elias",1,"Verschwunden. Um ihn dreht sich alles.",[[1,"Uhrmacher. Alle Uhren in seiner Werkstatt stehen auf 21.40 Uhr."],[brief,"Schweigt seit 1962 über ein Unrecht an seinem Freund Karl."],["n3","Trinkt literweise Kaffee."],["foto","War 1961 mit Karl Brandt und Gerd auf einem Foto."],["brief","Kannte das Schlüsselwort zu Karls Brief."],["qu","Wurde 1962 für sein Schweigen bezahlt."]]],
+["nora",0,"Enkelin von Elias. Hat euch gerufen.",[["n1","Kam um 22.30 Uhr in die Werkstatt."],["n2","Hat nur euch von der Werkstatt erzählt."]]],
+["karl",brief,"Elias’ bester Freund.",[[brief,"Galt 1962 als Dieb und verließ die Stadt."],["d3","Schrieb Hedda jedes Jahr aus Bremen."],["brief","Schreibt: „Ich war es nicht.“"]]],
+["hall","n3","Sammler.",[["n3","Will seit Wochen ein altes Kassenbuch von Elias kaufen."],["h1","War heute Abend bei Elias, sie stritten."],["h3","Sagt, er habe vor heute Abend nie mit Milan gesprochen."]]],
+["hedda","n3","Nachbarin von Elias.",[["n3","Trinkt laut Nora nie Kaffee."],["d1","Elias klopfte heute Abend bei ihr, noch vor dem Schnee."],["d2","Trägt eine Kanne mit frischem Kaffee."],["d3","Ist Karls Schwester."]]],
+["milan",milan,"Lehrling von Elias.",[["m1","Sagt, er sei seit 18 Uhr nicht mehr dort gewesen."],["m2","Erwähnt, auf welcher Zeit die Uhren stehen."],["m3","Hat Geldsorgen."],["m4","Hat für 300 Euro die Mutteruhr geöffnet."],["m5","Sein Auftraggeber sagt, sein eigener Vater habe das Kassenbuch geschrieben."]]],
+["gerd","foto","Auf dem Foto von 1961.",[["foto","War 1961 mit Elias und Karl befreundet."],["h2","Vater von Victor Hallmann, 1962 Ratsschreiber."],["led","Hatte als Letzter den Schlüssel zum Ratsschrank."]]]
+]};
+const QUOTE={m1:"Um sechs hatte ich Feierabend. Danach war ich nicht mehr da.",m2:"Schade um die Uhren, alle auf zwanzig vor zehn stehen geblieben.",m3:"Wer braucht kein Geld? Aber ich würde den Alten nie beklauen.",h1:"Ich ging vor dem Schnee. Elias blieb in seiner Werkstatt.",h2:"Mein Vater Gerd war Ratsschreiber, ein Ehrenmann.",h3:"Vor heute Abend habe ich mit dem Jungen nie ein Wort gewechselt."};
+const SRC={n:"nora",m:"milan",h:"hall",d:"hedda"};
+const who=id=>/^(n|m|h|d)\d$/.test(id)?SRC[id[0]]:null;
+const from=n=>who(n.id)?"Von "+INFO[who(n.id)][0]:"Fundstück / Erkenntnis";
+// ---------- Akten & Gedanken ----------
+const brief=()=>{const s=STEPS.find(s=>s.h==="Der Brief");return s.p.map(p=>`<p>${p}</p>`).join("")};
+// [id, Symbol, Titel, sichtbar ab Schritt, Inhalt]
+const DOCS=()=>[
+["brief","✉️","Elias’ Brief",at(s=>s.h==="Der Brief"),brief()],
+["deckel","🗝️","Ritzung auf der Schublade",at(s=>s.f==="drawer"),"<p>„Vier Ziffern, keine zweimal.<br>Zusammen geben sie achtzehn.<br>Die letzte ist doppelt so groß wie die erste.<br>Die zweite ist so groß wie die erste und die letzte zusammen.“</p>"],
+["foto","📷","Das Foto von 1961",at(s=>s.f==="drawer")+1,"<p>Drei junge Leute: Elias, Karl Brandt und ein gewisser Gerd. Zwischen ihnen der silberne Ratskelch.</p><p><i>Rückseite: „Unter dem Turm haben wir uns geschworen, nie zu lügen.“</i></p>"],
+["karl","📜","Karls verschlüsselter Brief",at(s=>s.f==="vigenere"),`<p class="code" style="font-size:16px">${vg(KARL,"KELCH",1)}</p><p><i>„Du weißt, woraus wir nie getrunken haben.“</i></p>`],
+["qu","🧾","Die Quittung",at(s=>s.k==="verdict"),"<p>Gronau, den 14. März 1962. Ich, Elias Thorn, habe heute von Herrn Gerd Hallmann zweitausend Mark für meine erste Werkstatt erhalten. Dafür habe ich am Abend des 12. März niemanden am Ratsschrank gesehen, auch nicht den, den ich gesehen habe.</p>"],
+["chron","🏛️","Ortschronik",0,STEPS.slice(0,S.i+1).filter(s=>s.k==="go"&&s.c!==4).map(s=>`<p><b>${PL[s.c][0]}</b><br>${HIST[s.c]}</p>`).join("")],
+["buch","📒","Das Schlüsselbuch",at(s=>s.f==="ledger"),`<p>Wer den Ratsschrank öffnen wollte, musste quittieren. Berechtigt: Karl, Gerd und Elias.</p>${LEDGER.map(r=>`<p><b>${r[0]}</b> · ${r[1]}<br><span class="mut">${r[2]}</span></p>`).join("")}`]
+];
+const vg=(t,key,d)=>{const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";let j=0;return t.replace(/[A-Z]/g,c=>A[(A.indexOf(c)+d*A.indexOf(key[j++%key.length])+26)%26])};
+const KARL="ICH WAR ES NICHT. LIES DAS SCHLUESSELBUCH. GERD GING ZWEIMAL.";
+const LEDGER=[["Mo 16.10","Elias holt den Schlüssel","zurück 16.30"],["Mo 17.00","Karl holt den Schlüssel","zurück 18.00"],["Mo 17.45","Gerd holt Siegelwachs, Karl schließt auf","ohne eigene Quittung"],["Mo 19.00","Putzfrau notiert: „Kelch poliert, steht im Schrank“","Schrank zu"],["Mo 20.05","Gerd holt den Schlüssel: „Hut vergessen“","zurück 20.20"],["Di 06.50","Karl holt den Schlüssel","meldet: Kelch fort"]];
+// Gedanken des Protagonisten je Rätsel: [Text, passende Akten]
+const THINK={
+clocks:["Ich stehe vor der Vitrine. Fünf Uhren, jede mit einem Buchstaben. Von hier aus sehe ich einige direkt und andere nur im Spiegel an der Rückwand. Welche? Ich muss genau auf die Zifferblätter schauen. Irgendetwas stand dazu in Elias’ Brief …",["brief"]],
+drawer:["Hinter der Vitrine eine Schublade, vier Zahlenräder, kein Schlüsselloch. Elias hat die Lösung in den Deckel geritzt. Er wollte nicht, dass sie jemand errät, der nur Gewalt kennt. Ich sollte Zeile für Zeile rechnen.",["deckel","brief"]],
+lie:["Milan weicht meinem Blick aus. Hallmann lächelt zu viel. Einer von beiden hat etwas gesagt, das er gar nicht wissen kann. Wann habe ich das gehört, und wer wusste davon?",["foto","brief"]],
+timeline:["Ich setze mich auf eine kalte Stufe und gehe den Abend durch. Schnee, Spuren, Uhren, ein Klopfen an Heddas Tür. Wenn ich die Reihenfolge habe, weiß ich, ob Elias beim Einbruch noch zu Hause war.",["brief"]],
+vigenere:["Heddas Hände zittern, als sie mir den Brief gibt. Buchstabensalat. Sechzig Jahre alt. Karl hat ein Wort benutzt, das nur Elias kennen konnte. Habe ich es nicht heute schon einmal gesehen?",["karl","brief"]],
+ledger:["Das Wachstuch klebt an meinen Fingern. Sechs Zeilen, die ein Leben ruiniert haben. Damals hat niemand genau gelesen. Ich schon: Wann war der Kelch noch da, und wer kam danach an den Schrank?",["buch","karl"]],
+receipt:["Sechs Fetzen, vergilbt. Die Schrift kenne ich aus dem Brief an uns. Es ist Elias’ eigene. Warum zittert er?",["brief","buch"]],
+archive:["Es riecht nach Staub und kaltem Kaffee. Regale bis unter die Decke, und irgendwo darin das Jahr, das Karls Leben zerbrochen hat. Elias hat mir keine Nummer gegeben, sondern eine Rechnung.",["chron","brief"]],
+stones:["Meine Taschenlampe streift altes Mauerwerk. Zwei Jungen haben hier einmal Geheimnisse versteckt. Ich muss genau hinsehen, die Antwort steht im Stein.",["chron","karl"]],
+accuse:["Vier Gesichter im Laternenlicht. Wenn ich jemanden falsch beschuldige, glaubt mir danach keiner mehr. Bevor ich etwas sage, blättere ich noch einmal in meinen Notizen.",["brief","foto","buch"]]
+};
+function think(f){const [t,ids]=THINK[f],h=$(".scr h2");h.insertAdjacentHTML("afterend",`<div class="card think">${t}</div><div class="docs">${DOCS().filter(d=>ids.includes(d[0])&&S.i>=d[3]).map(d=>`<button class="ghost" data-doc="${d[0]}">${d[1]} ${d[2]}</button>`).join("")}</div>`);$$("[data-doc]").forEach(b=>b.onclick=()=>openDoc(b.dataset.doc))}
+function openDoc(id){const d=DOCS().find(d=>d[0]===id),el=$("#book");el.innerHTML=`<h2>${d[1]} ${d[2]}</h2><div class="card paper">${d[4]}</div><button id="x">Schließen</button>`;el.showModal();el.scrollTop=0;$("#x").onclick=()=>el.close()}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$("#app");
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const START=1000,HINT=60,MISS=25;
+const points=()=>Math.max(0,START-S.hints*HINT-S.errors*MISS);
+const fresh=demo=>({i:0,demo,notes:[],hints:0,errors:0,t0:Date.now()});
+let S=store.get("sa2",null);const spots=store.get("sa_spots",{});
+let watch=null,stream=null,timers=[],ac=null;
+function sound(f=440,d=.12,type="sine",v=.06,delay=0){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const win=()=>{[523,659,784,1047].forEach((f,i)=>sound(f,.35,"triangle",.07,i*.09));navigator.vibrate?.([40,40,80]);burst()};
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3200)}
+const fail=m=>{S.errors++;save();sound(110,.3,"sawtooth",.05);navigator.vibrate?.(150);const c=$(".scr");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");toast(m+" (−"+MISS+" Punkte)");showPoints()};
+const showPoints=()=>{const e=$("#pts");e&&(e.textContent="★ "+points()+" Punkte")};
+const save=()=>store.set("sa2",S);
+function cleanup(){if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}stream?.getTracks().forEach(t=>t.stop());stream=null;timers.forEach(clearTimeout);timers=[]}
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const chapter=()=>STEPS.slice(0,S.i+1).filter(s=>s.k==="go").length;
+const note=e=>{if(e&&!S.notes.some(n=>n.id===e.id)){S.notes.push(e);save();toast("Ins Notizbuch: "+e.title)}};
+function next(){S.i++;save();render()}
+function scr(h){app.innerHTML=`<section class="scr">${S&&!title?`<div class="bar">${[1,2,3,4,5,6,7].map(n=>`<i class="${n<=chapter()?"on":""}"></i>`).join("")}</div><p id="pts">★ ${points()} Punkte</p>`:""}${h}</section>`;$("#nb").hidden=title||!S}
+let title=true;
+let newsTimer;
+function announce(){const el=$("#news");S.seen=S.seen||[];const neu=DOCS().filter(d=>S.i>=d[3]&&!S.seen.includes(d[0]));if(!neu.length)return;neu.forEach(d=>S.seen.push(d[0]));save();
+ el.innerHTML=`<small>🗂️ Neu in deinen Akten</small>${neu.map(d=>d[1]+" "+d[2]).join("<br>")}<small class="tap">Antippen zum Lesen</small>`;el.hidden=false;sound(880,.18,"triangle",.07);sound(1175,.3,"triangle",.07,.13);navigator.vibrate?.(60);
+ el.onclick=()=>{el.hidden=true;openDoc(neu[0][0])};clearTimeout(newsTimer);newsTimer=setTimeout(()=>el.hidden=true,6000)}
+function render(){cleanup();window.scrollTo(0,0);if(STEPS[S.i])setTimeout(()=>!title&&S&&announce(),500);order();const s=STEPS[S.i];if(!s)return end();({go:travel,text,talk,verdict,choose,p:x=>{PZ[x.f](x);think(x.f)}})[s.k](s)}
+let face=(w,size=64)=>{const c=INFO[w][2],x={nora:'<path d="M18 40q0-28 22-28t22 28v18H18z"/>',milan:'<path d="M20 30q4-22 24-16t16 18q-20-10-40-2z"/>',hall:'<path d="M22 24q18-14 36 0l-4-2H26z"/><path d="M26 36h11v8H26zm17 0h11v8H43zm-6 3h6" fill="none" stroke="#000" stroke-width="2"/>',hedda:'<circle cx="40" cy="12" r="9"/><path d="M20 36q0-24 20-22t20 22q-20-18-40 0z"/>',elias:'<path d="M22 30q2-18 18-16t18 16q-6-8-18-8t-18 8z"/><path d="M28 46q12 16 24 0q-12 6-24 0z"/>',karl:'<path d="M20 28q20-22 40 0l6 3H18z"/>',gerd:'<path d="M26 16h28v12H26z"/><path d="M18 28h44v4H18z"/>'}[w];return `<svg width="${size}" height="${size}" viewBox="0 0 80 80" style="border-radius:50%;background:#1a2133;border:2px solid ${c};flex:none"><path d="M12 80q4-24 28-24t28 24z" fill="${c}" opacity=".6"/><circle cx="40" cy="36" r="18" fill="#d9c3a5"/><g fill="${c}">${x}</g><circle cx="33" cy="38" r="2"/><circle cx="47" cy="38" r="2"/></svg>`};
+
+function home(){title=true;$("#news").hidden=true;cleanup();scr(`<p class="kick">Eine Detektei ermittelt</p><h1>SCHATTEN<br>AKTE</h1><p class="kick">Gronau · Die stehenden Uhren</p>${seal}<p class="mut ctr">7 Kapitel · 10 Rätsel · nehmt euch Zeit<br>Alle Personen und Ereignisse sind erfunden.</p><div class="card ctr mut"><b style="color:var(--gold2)">★ Punkte</b><br>Ihr startet mit 1000. Jeder Hinweis kostet 60, jeder Fehlversuch 25. Am Ende bestimmt der Stand euren Rang.</div>
+${S?`<button id="cont">Weiterspielen</button><button class="ghost" id="restart">↺ Fall neu starten</button>`:""}<button id="start" class="${S?"ghost":""}">Neuer Fall (vor Ort)</button><button class="ghost" id="demo">Neuer Fall vom Sofa aus</button>
+<details><summary>Spielleiter</summary><div class="card"><p class="mut">Am Ziel stehen und den Ort speichern. Gilt nur auf diesem Gerät.</p>${PL.map((c,i)=>i===4?"":`<button class="ghost" data-cal="${i}">${c[0]} ${spots[i]?"✓":""}</button>`).join("")}<p class="mut">Bleibt auf öffentlichem Grund. Höfe können privat sein.</p></div></details>`);
+ const start=demo=>{S=fresh(demo);save();title=false;sound(220,.6,"triangle");render()};
+ // eigener Dialog statt confirm(): der wird in manchen Vorschauen blockiert
+ const ask=(h,txt,go)=>{const el=$("#book");el.innerHTML=`<h2>${h}</h2><div class="card">${txt}</div><button id="yes">Ja, neu starten</button><button class="ghost" id="no">Abbrechen</button>`;el.showModal();$("#yes").onclick=()=>{el.close();go()};$("#no").onclick=()=>el.close()};
+ const begin=demo=>S?ask("Neu beginnen?","Dein bisheriger Spielstand geht verloren.",()=>start(demo)):start(demo);
+ const rs=$("#restart");rs&&(rs.onclick=()=>ask("Fall neu starten?","Notizen, Akten und Punkte werden gelöscht. Deine gespeicherten Orte bleiben.",()=>start(S.demo)));
+ $("#start").onclick=()=>begin(false);$("#demo").onclick=()=>begin(true);const c=$("#cont");c&&(c.onclick=()=>{title=false;render()});
+ $$("[data-cal]").forEach(b=>b.onclick=()=>{if(!navigator.geolocation)return toast("GPS nicht verfügbar");toast("Standort wird bestimmt …");navigator.geolocation.getCurrentPosition(p=>{spots[b.dataset.cal]={lat:p.coords.latitude,lng:p.coords.longitude};store.set("sa_spots",spots);b.textContent+=" ✓";toast("Gespeichert (±"+Math.round(p.coords.accuracy)+" m)")},()=>toast("Standort nicht freigegeben"),{enableHighAccuracy:true,timeout:15000})})}
+
+function typed(el,txt){let i=0;(function t(){el.textContent=txt.slice(0,i+=2);if(i%10==0)sound(1500,.02,"square",.006);if(i<txt.length)later(t,18)})();el.onclick=()=>i=txt.length}
+function travel(s){scr(`<p class="kick">Kapitel ${chapter()} von 7</p><h2 class="ctr">${s.h}</h2><div class="card"><p id="ty"></p></div><div class="card"><span class="mut">Euer Ziel</span><br><b>${PL[s.c][0]}</b><p class="mut" style="margin-top:10px">📍 ${HIST[s.c]}</p></div><button id="n">Spur aufnehmen</button>`);typed($("#ty"),s.t);$("#n").onclick=()=>track(s)}
+function track(s){cleanup();const [name,la,ln]=PL[s.c],t=spots[s.c===4?0:s.c]||(la?{lat:la,lng:ln}:null);
+ scr(`<h2 class="ctr">${name}</h2><div class="radar"><div class="dist" id="d">…<small>Signal wird gesucht</small></div></div><p class="mut ctr">Schaut beim Gehen auf den Weg, nicht aufs Display.</p><button id="n" disabled>Kamera öffnen</button><button class="ghost" id="skip">Wir stehen davor (ohne GPS)</button>`);
+ const n=$("#n"),show=(a,b)=>$("#d").innerHTML=`${a}<small>${b}</small>`;n.onclick=$("#skip").onclick=()=>scan(s);
+ if(S.demo){let m=90;return(function f(){show(m+" m","Vom Sofa aus");sound(500+(90-m)*5,.08);if(m>0){m-=15;later(f,250)}else{show("Da!","Ziel erreicht");n.disabled=false}})()}
+ if(!t)return show("?","Ziel noch nicht vermessen");if(!navigator.geolocation||!isSecureContext)return show("✕","GPS braucht HTTPS");
+ let hit=false;watch=navigator.geolocation.watchPosition(p=>{const r=Math.PI/180,a=Math.sin((t.lat-p.coords.latitude)*r/2)**2+Math.cos(p.coords.latitude*r)*Math.cos(t.lat*r)*Math.sin((t.lng-p.coords.longitude)*r/2)**2,m=Math.round(12742000*Math.asin(Math.sqrt(a)));show(m+" m","Genauigkeit ±"+Math.round(p.coords.accuracy)+" m");if(m<=RADIUS&&p.coords.accuracy<=80&&!hit){hit=true;n.disabled=false;win()}},()=>show("✕","Standort nicht freigegeben"),{enableHighAccuracy:true})}
+function scan(s){cleanup();scr(`<h2 class="ctr">${PL[s.c][0]}</h2><div class="cam" id="cam"><video playsinline muted autoplay></video><b></b><b></b><b></b><b></b></div><button id="shot">Scannen</button><input type="file" accept="image/*" capture="environment" id="file" hidden><p class="mut ctr">Bitte keine Personen aufnehmen. Das Objekt wird noch nicht wirklich erkannt.</p>`);
+ const cam=$("#cam"),v=cam.querySelector("video"),f=$("#file"),shot=$("#shot");
+ const run=()=>{shot.disabled=true;cam.classList.add("scan");cam.insertAdjacentHTML("beforeend",'<div class="beam"></div>');for(let i=0;i<7;i++)sound(600+i*90,.07,"square",.02,i*.3);later(()=>{win();next()},2200)};
+ if(!S.demo&&navigator.mediaDevices?.getUserMedia)navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(m=>{if(!v.isConnected)return m.getTracks().forEach(t=>t.stop());stream=m;v.srcObject=m}).catch(()=>toast("Keine Kamera, nutzt den Foto-Upload"));
+ shot.onclick=()=>{if(S.demo)return run();if(stream){v.pause();run()}else f.click()};f.onchange=()=>{if(f.files[0]){const i=new Image();i.src=URL.createObjectURL(f.files[0]);v.replaceWith(i);run()}}}
+// Reihenfolge der zwei Gespräche nach Wahl des Spielers
+function order(){const a=STEPS.findIndex(s=>s.k==="choose")+1;if(S.first&&STEPS[a].w!==S.first)[STEPS[a],STEPS[a+1]]=[STEPS[a+1],STEPS[a]]}
+function choose(){S.first=null;scr(`<h2 class="ctr">Unter dem Turm</h2><div class="card think">Ich bleibe an der Hausecke stehen. Da sind zwei, die Köpfe dicht zusammen: ein junger Mann in Arbeitsjacke und ein älterer im teuren Mantel. Nora flüstert: „Das sind Milan, Opas Lehrling, und Hallmann.“<br><br>Hallmann redet schnell und leise. Milan schüttelt den Kopf. Dann sehen sie mich und fahren auseinander. Was haben die beiden um diese Zeit zu bereden? Und wen nehme ich mir zuerst vor, bevor sie sich absprechen können?</div>${[["milan","Mit Milan sprechen","Er wirkt nervös. Vielleicht rutscht ihm etwas heraus."],["hall","Mit Hallmann sprechen","Er wirkt sehr sicher. Ich will hören, wie er das erklärt."]].map(([w,t,d])=>`<button class="opt conf" data-w="${w}">${face(w,52)}<span><small>${t}</small>${d}</span></button>`).join("")}`);
+ note(E("turm","Zu zweit am Turm","Milan und Hallmann haben heimlich miteinander geredet und sind auseinandergefahren, als sie uns sahen."));
+ $$("[data-w]").forEach(b=>b.onclick=()=>{S.first=b.dataset.w;sound(400,.15);next()})}
+function verdict(){scr(`<h2 class="ctr">Deine Entscheidung</h2><div class="card think">Die Quittung liegt vor mir. Elias sieht mich nicht an. Morgen kann ich Karls Namen reinwaschen. Aber erzähle ich alles? Nora weiß noch nicht, womit die Werkstatt ihres Großvaters bezahlt wurde.</div><button class="opt" data-v="all">Alles offenlegen, auch Elias’ Schuld</button><button class="opt" data-v="karl">Karl entlasten, die Quittung Elias überlassen</button>`);$$("[data-v]").forEach(b=>b.onclick=()=>{S.end=b.dataset.v;sound(300,.4,"triangle");next()})}
+function text(s){scr(`<h2 class="ctr">${s.h}</h2>${s.p.map(p=>`<div class="card">${p}</div>`).join("")}<button id="n">Weiter</button>`);$("#n").onclick=next}
+function talk(s){const [n,r]=WHO[s.w],asked=new Set();scr(`<div style="display:flex;gap:14px;align-items:center">${face(s.w,76)}<div><h2 style="margin:0">${n}</h2><span class="mut">${r}</span></div></div><div id="log"></div><div id="qs"></div><button id="n" disabled>Gespräch beenden</button>`);
+ // q[3] = Nummer der Frage, die vorher gestellt sein muss
+ const list=()=>{$("#qs").innerHTML=s.q.map((q,i)=>!asked.has(i)&&(q[3]===undefined||asked.has(q[3]))?`<button class="opt" data-i="${i}">${q[0]}</button>`:"").join("");$$("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,[q,a,e]=s.q[i];asked.add(i);$("#log").insertAdjacentHTML("beforeend",`<p class="mut" style="text-align:right;margin-top:14px">${q}</p><div class="card">${a}</div>`);note(e);sound(400,.1);list();if(asked.size===s.q.length)$("#n").disabled=false})};list();$("#n").onclick=next}
+function solved(s,msg){note(s.ev);win();cleanup();scr(`<p class="ctr"><span class="stamp">GELÖST</span></p><div class="card">${msg}</div><button id="n">Weiter</button>`);$("#n").onclick=next}
+function hints(list){S.shown=S.shown||{};const key=STEPS[S.i].f,d=document.createElement("button");d.className="ghost";
+ const label=()=>d.textContent=`Hinweis ${(S.shown[key]||0)+1} von ${list.length} · −${HINT} Punkte`,show=t=>d.insertAdjacentHTML("beforebegin",`<div class="card mut">💡 ${t}</div>`);
+ $(".scr").append(d);list.slice(0,S.shown[key]||0).forEach(show);if((S.shown[key]||0)>=list.length)return d.remove();label();
+ d.onclick=()=>{const n=S.shown[key]||0;S.shown[key]=n+1;S.hints++;save();show(list[n]);showPoints();n+1>=list.length?d.remove():label()}}
+function orderList(items,start){let o=start.slice();const draw=()=>{$("#ord").innerHTML=o.map((k,i)=>`<div class="card row"><span>${items[k]}</span><span class="mv"><button class="ghost" data-m="${i}" data-d="-1" aria-label="nach oben">▲</button><button class="ghost" data-m="${i}" data-d="1" aria-label="nach unten">▼</button></span></div>`).join("");$$("[data-m]").forEach(b=>b.onclick=()=>{const i=+b.dataset.m,j=i+ +b.dataset.d;if(o[j]===undefined)return;[o[i],o[j]]=[o[j],o[i]];sound(700,.04,"square",.02);draw()})};draw();return()=>o}
+
+const PZ={
+clocks(s){const C=[["E",4,40,0],["C",9,30,0],["H",11,50,0],["K",2,15,1],["L",7,5,1]];let pick=[];
+ const clock=(c,i)=>{const [l,h,m,mir]=c,hand=(a,len,w)=>`<line x1="0" y1="0" x2="${Math.sin(a*Math.PI/180)*len}" y2="${-Math.cos(a*Math.PI/180)*len}" stroke="#f6dca0" stroke-width="${w}" stroke-linecap="round"/>`;return `<button class="clk" data-c="${i}" aria-label="Uhr ${l}"><svg viewBox="-50 -50 100 100"${mir?' style="transform:scaleX(-1)"':""}><circle r="46" fill="#111726" stroke="#d4af6a" stroke-width="3"/>${[[12,0,-23],[3,27,4],[6,0,32],[9,-27,4]].map(([t,x,y])=>`<text x="${x}" y="${y}" text-anchor="middle" fill="#8d93a5" font-size="11">${t}</text>`).join("")}${[...Array(12)].map((_,k)=>`<line y1="-40" y2="${k%3?-36:-32}" stroke="#8d93a5" stroke-width="2" transform="rotate(${k*30})"/>`).join("")}${hand((h%12)*30+m/2,22,4)}${hand(m*6,34,2.5)}</svg><strong>${l}</strong></button>`};
+ scr(`<h2 class="ctr">Die Vitrine</h2><p class="mut ctr">Fünf Uhren, die Elias von Hand gestellt hat. Tippt die Buchstaben in der richtigen Reihenfolge an.</p><div class="clocks">${[C[1],C[3],C[0],C[4],C[2]].map(c=>clock(c,C.indexOf(c))).join("")}</div><p class="code" id="w">_ _ _ _ _</p><button class="ghost" id="re">Zurücksetzen</button>`);
+ const up=()=>$("#w").textContent=[0,1,2,3,4].map(i=>pick[i]!==undefined?C[pick[i]][0]:"_").join(" ");
+ $$("[data-c]").forEach(b=>b.onclick=()=>{b.disabled=true;pick.push(+b.dataset.c);sound(500+pick.length*90,.1);up();if(pick.length===5){if(pick.map(i=>C[i][0]).join("")==="KELCH")solved(s,"KELCH. Hinter der Vitrine klickt es, eine verschlossene Schublade wird sichtbar.");else{fail("Die Vitrine bleibt zu.");pick=[];up();$$("[data-c]").forEach(x=>x.disabled=false)}}});
+ $("#re").onclick=()=>{pick=[];up();$$("[data-c]").forEach(x=>x.disabled=false)};hints(["Schaut auf die Ziffern. Steht die 3 überall rechts?","Bei gespiegelten Uhren lest ihr die Zeit an den Ziffern ab, nicht an der gewohnten Zeigerstellung."])},
+drawer(s){const v=[0,0,0,0];scr(`<h2 class="ctr">Die Schublade</h2><div class="card">In den Deckel ist geritzt:<br>„Vier Ziffern, keine zweimal.<br>Zusammen geben sie achtzehn.<br>Die letzte ist doppelt so groß wie die erste.<br>Die zweite ist so groß wie die erste und die letzte zusammen.“</div><div class="dials">${v.map((_,i)=>`<div class="dial"><button class="ghost" data-i="${i}" data-d="1">▲</button><div id="v${i}">0</div><button class="ghost" data-i="${i}" data-d="-1">▼</button></div>`).join("")}</div><button id="ok">Öffnen</button>`);
+ $$("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;v[i]=(v[i]+ +b.dataset.d+10)%10;$("#v"+i).textContent=v[i];sound(700+v[i]*30,.04,"square",.03)});$("#ok").onclick=()=>v.join("")==="3906"?solved(s,"Die Lade springt auf. Darin liegt ein Foto, an den Ecken weich vom vielen Anfassen."):fail("Das Schloss rührt sich nicht.");hints(["Nennt die erste Ziffer a. Dann ist die letzte 2a und die zweite 3a.","6a + dritte Ziffer = 18. Und keine Ziffer doppelt."])},
+lie(s){const st=S.notes.filter(n=>["m1","m2","m3","h1","h2","h3"].includes(n.id)),ev=S.notes.filter(n=>["n1","n2","n3","kelch","turm","foto"].includes(n.id));pairs(s,"Wer weiß zu viel?","Wählt eine Aussage und das, was sie entlarvt.",st,ev,"m2","n2","Niemand außer euch und Nora weiß, wann die Uhren stehen blieben. Milan weiß es trotzdem.")},
+timeline(s){const I=["Nora kommt in die Werkstatt","Es beginnt zu schneien","Jemand öffnet die Mutteruhr","Elias klopft bei Hedda","Hallmann verlässt die Werkstatt"];scr(`<h2 class="ctr">Der Abend</h2><p class="mut ctr">Bringt alles in die richtige Reihenfolge, das Früheste nach oben. Die Antworten stehen im Notizbuch.</p><div id="ord"></div><button id="ok">Prüfen</button>`);const get=orderList(I,[0,1,2,3,4]);
+ $("#ok").onclick=()=>get().join()==="4,3,1,2,0"?solved(s,"Als der Einbrecher kam, war Elias längst fort. Er wurde nicht entführt. Er ist gegangen."):fail("Irgendwo widerspricht sich das.");hints(["Hedda sagt, wann Elias kam, gemessen an Hallmann und am Schnee.","Die Uhren verraten, wann die Mutteruhr geöffnet wurde. Damals schneite es schon."])},
+vigenere(s){const C=vg(KARL,"KELCH",1);
+ scr(`<h2 class="ctr">Karls Brief</h2><div class="card"><p class="code" style="font-size:18px">${C}</p></div><p class="mut ctr">Karl schrieb: „Du weißt, woraus wir nie getrunken haben.“ Jeder Buchstabe wird um einen Buchstaben des Schlüsselworts zurückgeschoben (A = 0, B = 1 …), dann beginnt das Wort von vorn.</p><input id="key" maxlength="12" placeholder="SCHLÜSSELWORT" autocomplete="off" autocapitalize="characters"><div class="card"><p class="code" id="out" style="font-size:18px">…</p></div><button id="ok">Das ist der Klartext</button>`);
+ const key=$("#key"),val=()=>key.value.toUpperCase().replace(/[^A-Z]/g,"");key.oninput=()=>$("#out").textContent=val()?vg(C,val(),-1):"…";$("#ok").onclick=()=>val()==="KELCH"?solved(s,"Sechzig Jahre lang lag dieser Brief ungelesen in Heddas Küche. Sie muss sich setzen."):fail("Das ergibt keinen Sinn.");hints(["Ein Gefäß. Elias hat euch das Wort schon gezeigt.","Seht euch den Eintrag zur Vitrine im Notizbuch an."])},
+ledger(s){const R=LEDGER;
+ scr(`<h2 class="ctr">Welche Zeile überführt den Dieb?</h2><p class="mut ctr">Lest genau. Zeit und Zugang müssen beide passen.</p>${R.map((r,i)=>`<button class="opt ledger" data-r="${i}"><b>${r[0]}</b> · ${r[1]}<br><span class="mut">${r[2]}</span></button>`).join("")}`);$$("[data-r]").forEach(b=>b.onclick=()=>b.dataset.r==="4"?solved(s,"20.05 Uhr. Eine Stunde nachdem der Kelch zuletzt gesehen wurde, ging Gerd Hallmann noch einmal an den Schrank. Seinen Hut hat nie jemand vermisst."):fail("Zu diesem Zeitpunkt war der Kelch noch da, oder er war schon fort."));hints(["Wann wurde der Kelch zuletzt gesehen?","Nur ein Zugang liegt zwischen 19.00 Uhr und der Entdeckung."])},
+receipt(s){const I=["Gronau, den 14. März 1962.","Ich, Elias Thorn, habe heute von Herrn Gerd Hallmann","zweitausend Mark für meine erste Werkstatt erhalten.","Dafür habe ich am Abend des 12. März","niemanden am Ratsschrank gesehen,","auch nicht den, den ich gesehen habe."];
+ scr(`<h2 class="ctr">Die Schnipsel</h2><p class="mut ctr">Setzt das zerrissene Blatt zusammen.</p><div id="ord"></div><button id="ok">Lesen</button>`);const get=orderList(I,[3,0,5,2,4,1]);$("#ok").onclick=()=>get().join()==="0,1,2,3,4,5"?solved(s,"Elias hat nicht aus Angst geschwiegen. Er wurde bezahlt. Seine Werkstatt, sechzig Jahre abendliches Licht, begann mit Karls Unglück."):fail("So ergibt der Text keinen Sinn.");hints(["Ein solches Blatt beginnt mit Ort und Datum."])},
+archive(s){scr(`<h2 class="ctr">Der Archivkasten</h2><div class="card">Elias’ Zettel klebt am Regal: „Unser Jahr liegt im Kasten mit dieser Nummer: <b>das Baujahr des ältesten Hauses der Stadt minus das Jahr, in dem Gronau Hansestadt wurde.</b>“</div><div class="card mut"><b>Aus der Stadtchronik</b><br>1298 erstmals urkundlich erwähnt<br>1427 Beitritt zum Städtebund, Gronau wird Hansestadt<br>1590 Bau des Engelbrechten’schen Hofs, heute das älteste erhaltene Gebäude<br>1703 Stadtbrand<br>1795 Stadtbrand</div><input id="num" inputmode="numeric" maxlength="4" placeholder="KASTEN"><button id="ok">Kasten öffnen</button>`);$("#ok").onclick=()=>$("#num").value.trim()==="163"?solved(s,"Kasten 163. Obenauf liegt die Ratsakte von 1962. Jemand hat Karl schwer belastet, aber der Name des Zeugen ist geschwärzt."):fail("In diesem Kasten liegen nur Grundsteuerlisten.");hints(["„Das älteste Haus“ meint das älteste, das heute noch steht.","1590 minus 1427."])},
+stones(s){scr(`<h2 class="ctr">Die Wappensteine</h2><div class="card">In Karls Brief lag ein Kinderzettel: „Das Versteck öffnet sich für den, der weiß, <b>welches Jahr die Steine tragen.</b>“</div><p class="mut ctr">Schaut euch die Wappensteine am Schäferhof an. Bleibt auf öffentlichem Grund.</p><input id="num" inputmode="numeric" maxlength="4" placeholder="JAHR"><button id="ok">Versuchen</button>`);$("#ok").onclick=()=>$("#num").value.trim()==="1557"?solved(s,"Hinter einem losen Stein steckt eine Blechdose, darin eine Gepäckmarke."):fail("Nichts bewegt sich.");hints(["Sucht die Steine mit den Wappen.","Es ist ein Jahr aus der Mitte des 16. Jahrhunderts.","Die Steine tragen die Jahreszahl 1557."])},
+accuse(){const Q=[["Wer öffnete heute die Mutteruhr?",["Victor Hallmann","Milan Korte","Hedda Brandt","Nora Thorn"],1],["Wer hat ihn dazu angestiftet?",["Victor Hallmann","Nora Thorn","Elias selbst","Hedda Brandt"],0],["Wer nahm 1962 den Kelch?",["Karl Brandt","Elias Thorn","Gerd Hallmann","Die Putzfrau"],2],["Wo ist Elias jetzt?",["In Bremen","Bei Hallmann","Bei Hedda","Im Museum"],2],["Was verrät den Anstifter?",["Das Foto von 1961","Er nennt das Kassenbuch das Werk seines Vaters, und Gerd war Ratsschreiber","Milans Mietschulden","Die Spur im Schnee"],1],["Was verrät das Versteck?",["Frischer Kaffee bei einer Frau, die keinen trinkt","Karls Briefe","Die Vitrine","Heddas Alter"],0]],pick=[];
+ scr(`<h2 class="ctr">Die Anklage</h2><p class="mut ctr">Alle sechs Antworten müssen halten. Ihr erfahrt nicht, welche wackelt.</p>${Q.map((q,i)=>`<div class="card"><b>${q[0]}</b>${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-a="${j}">${o}</button>`).join("")}</div>`).join("")}<button id="ok">Anklage erheben</button>`);
+ $$("[data-q]").forEach(b=>b.onclick=()=>{pick[b.dataset.q]=+b.dataset.a;$$(`[data-q="${b.dataset.q}"]`).forEach(x=>x.classList.toggle("sel",x===b));sound(480,.08)});$("#ok").onclick=()=>{const n=Q.filter((q,i)=>pick[i]===q[2]).length;n===Q.length?next():fail("Nora schüttelt den Kopf. „So passt das nicht zusammen.“")}}
+};
+function pairs(s,title,sub,a,b,ra,rb,msg){let x,y;
+ const card=(n,g,w,label,body)=>`<button class="opt conf" data-g="${g}" data-id="${n.id}">${w?face(w,44):'<span class="find">🔎</span>'}<span><small>${label}</small>${body}</span></button>`;
+ const says=["milan","hall"].map(w=>`<p class="who">${INFO[w][0]} <span class="mut">· ${INFO[w][1]}</span></p>${a.filter(n=>who(n.id)===w).map(n=>card(n,"a",w,INFO[w][0]+" sagt:","„"+QUOTE[n.id]+"“")).join("")}`).join("");
+ scr(`<h2 class="ctr">${title}</h2><div class="card"><b>So geht’s:</b><br>1. Wählt eine Aussage, die nicht stimmen kann.<br>2. Wählt darunter den Beweis dagegen.</div><button class="ghost" id="ppl">👥 Wer ist wer?</button><p class="kick" style="margin-top:18px">Schritt 1 · Wer hat was gesagt?</p>${says}<p class="kick" style="margin-top:22px">Schritt 2 · Womit widerlegt ihr das?</p>${b.map(n=>card(n,"b",who(n.id),from(n)+" · "+n.title,n.text)).join("")}<div class="card" id="sum" aria-live="polite"></div><button id="ok" disabled>Konfrontieren</button>`);
+ const sum=()=>{const A=a.find(n=>n.id===x),B=b.find(n=>n.id===y);$("#sum").innerHTML=`<span class="mut">Ihr haltet</span><br>${A?`<b>${INFO[who(x)][0]}:</b> „${QUOTE[x]}“`:"<i>noch keine Aussage</i>"}<br><span class="mut">dagegen:</span><br>${B?`<b>${B.title}:</b> ${B.text}`:"<i>noch keinen Beweis</i>"}`;$("#ok").disabled=!(A&&B)};sum();
+ $$("[data-g]").forEach(e=>e.onclick=()=>{e.dataset.g==="a"?x=e.dataset.id:y=e.dataset.id;$$(`[data-g="${e.dataset.g}"]`).forEach(o=>o.classList.toggle("sel",o===e));sound(480,.08);sum()});
+ $("#ppl").onclick=()=>notebook("p");$("#ok").onclick=()=>x===ra&&y===rb?solved(s,msg):fail(x==="h3"&&y==="turm"?"Verdächtig, ja. Aber wer weiß etwas über die Werkstatt, das er nicht wissen kann?":"Damit redet er sich heraus.");hints(["Sucht nicht nach dem Motiv. Sucht nach Wissen, das niemand haben dürfte.","Was hat Milan über die Uhrzeit gesagt, und wem hat Nora davon erzählt?"])}
+function end(){const min=Math.max(1,Math.round((Date.now()-S.t0)/60000)),score=points(),rang=score>=900?"Meisterdetektiv":score>=700?"Kommissar":score>=450?"Spürnase":"Praktikant";win();scr(`${seal}<p class="ctr"><span class="stamp">FALL GELÖST</span></p><div class="card">${S.end==="all"?"Du liest die Quittung laut vor. Hedda steht auf und nimmt Elias die Tasse weg. Nora geht ohne ein Wort. Zu Silvester steht Karls Name sauber in der Chronik, direkt neben zwei anderen. In der Werkstatt brennt an diesem Abend zum ersten Mal kein Licht.":"Karls Name wird reingewaschen, die Stadt erfährt von Gerd. Die Quittung schiebst du Elias über den Tisch. Er hält sie lange in der Hand. „Das muss ich ihr selbst sagen“, sagt er und sieht Hedda an. Ob er es tut, wirst du nie erfahren."}</div><div class="card ctr"><b style="font-size:28px;color:var(--gold2)">${score} Punkte</b><br><b>Rang: ${rang}</b><br><span class="mut">Start ${START}<br>${S.hints} Hinweise × ${HINT} = −${S.hints*HINT}<br>${S.errors} Fehlversuche × ${MISS} = −${S.errors*MISS}<br>Spielzeit ${min} Minuten (zählt nicht)</span></div><button id="n">Zum Anfang</button>`);$("#n").onclick=()=>{S=null;store.set("sa2",null);home()}}
+function notebook(tab="p"){const d=$("#book"),has=c=>typeof c==="number"?S.i>=c:S.notes.some(n=>n.id===c);
+ const people=PEOPLE().filter(p=>has(p[1])).map(([k,,rel,facts])=>{const f=facts.filter(x=>has(x[0]));return `<div class="card"><div class="ph">${face(k,52)}<div><b>${INFO[k][0]}</b><br><span class="mut">${INFO[k][1]}</span></div></div><p class="rel">${rel}</p>${f.length?`<ul>${f.map(x=>`<li>${x[1]}</li>`).join("")}</ul>`:"<p class='mut'>Noch nichts Näheres bekannt.</p>"}</div>`}).join("");
+ const known=k=>PEOPLE().some(p=>p[0]===k&&has(p[1]));
+ const rels=[["nora","Enkelin von","elias"],["milan","Lehrling von","elias"],["hedda","Nachbarin von","elias"],["karl","Jugendfreund von","elias"],["hedda","Schwester von","karl","d3"],["hall","Kaufinteressent bei","elias","n3"],["hall","Sohn von","gerd","h2"],["gerd","Freund von (1961)","elias","foto"]].filter(r=>known(r[0])&&known(r[2])&&(!r[3]||has(r[3])));
+ const map=rels.length?`<div class="card"><b>Wer mit wem</b>${rels.map(r=>`<div class="link">${face(r[0],28)}<span><b>${INFO[r[0]][0].split(" ").pop()==="Hallmann"?INFO[r[0]][0]:INFO[r[0]][0].split(" ")[0]}</b> <span class="mut">${r[1]}</span> <b>${INFO[r[2]][0]}</b></span></div>`).join("")}</div>`:"";
+ const clues=S.notes.length?S.notes.map(n=>`<div class="card"><small class="mut">${from(n)}</small><br><b>${n.title}</b><br>${n.text}</div>`).join(""):"<p class='mut'>Noch leer.</p>";
+ d.innerHTML=`<h2>Notizbuch</h2><div class="tabs"><button class="${tab==="p"?"":"ghost"}" data-t="p">👥 Personen</button><button class="${tab==="h"?"":"ghost"}" data-t="h">🔎 Hinweise</button><button class="${tab==="a"?"":"ghost"}" data-t="a">🗂️ Akten</button></div>${tab==="p"?map+people:tab==="h"?clues:DOCS().filter(x=>S.i>=x[3]).map(x=>`<details class="card"><summary>${x[1]} ${x[2]}</summary><div class="paper">${x[4]}</div></details>`).join("")||"<p class='mut'>Noch keine Schriftstücke.</p>"}<button id="x">Schließen</button><button class="ghost" id="hm">Zum Titelbild</button>`;
+ if(!d.open)d.showModal();d.scrollTop=0;$$("[data-t]").forEach(b=>b.onclick=()=>notebook(b.dataset.t));$("#x").onclick=()=>d.close();$("#hm").onclick=()=>{d.close();home()}}
+$("#nb").onclick=()=>notebook();
+// ---------- Schnee & Funken ----------
+const cv=$("#fx"),x=cv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;let W,H,P=[],B=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();addEventListener("resize",size);
+for(let i=0;i<70;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,v:Math.random()*.5+.15,p:Math.random()*6});
+function burst(){if(calm)return;for(let i=0;i<90;i++){const a=Math.random()*6.28,s=Math.random()*7+2;B.push({x:W/2,y:H/3,dx:Math.cos(a)*s,dy:Math.sin(a)*s,l:1})}}
+function draw(){x.clearRect(0,0,W,H);x.fillStyle="#cfd8ff55";for(const p of P){p.y+=p.v;p.p+=.01;p.x+=Math.sin(p.p)*.2;if(p.y>H)p.y=-5;x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}
+ B=B.filter(b=>b.l>0);for(const b of B){b.x+=b.dx;b.y+=b.dy;b.dy+=.12;b.dx*=.98;b.l-=.015;x.fillStyle=`rgba(246,220,160,${Math.max(b.l,0)})`;x.fillRect(b.x,b.y,3,3)}
+ if(!calm)requestAnimationFrame(draw)}
+draw();
+// ========== Inszenierung: Szenen, Porträts, Klang, Kapitelblenden ==========
+let R=7;const rnd=()=>(R=(R*16807)%2147483647)/2147483647;
+const rect=(x,y,w,h,f,x2="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${x2}/>`;
+const path=(d,f,x="")=>`<path d="${d}" fill="${f}" ${x}/>`;
+const glow=(x,y,r,o=.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gl)" opacity="${o}"/>`;
+const win2=(x,y,w,h,lit)=>(lit?glow(x+w/2,y+h/2,w*2.2,.35):"")+rect(x,y,w,h,lit?"#ffc46b":"#151b2c",`rx="1"${lit&&rnd()>.6?' class="flicker"':""}`)+path(`M${x+w/2} ${y}v${h}M${x} ${y+h/2}h${w}`,"none",'stroke="#0a0d16" stroke-width="1.5"');
+// Fachwerkhaus: x, Traufe, Breite, Boden
+function house(x,y,w,base,wall="#1b2032",beam="#0b0e17"){let s=path(`M${x-6} ${y}L${x+w/2} ${y-w*.42}L${x+w+6} ${y}Z`,"#0d111d")+path(`M${x-6} ${y}L${x+w/2} ${y-w*.42}L${x+w+6} ${y}`,"none",'stroke="#c9d6f5" stroke-width="3" opacity=".55"')+rect(x,y,w,base-y,wall);
+ for(let i=0;i<=4;i++)s+=rect(x+i*(w-3)/4,y,3,base-y,beam);for(let j=y;j<base;j+=34)s+=rect(x,j,w,3,beam);
+ for(let j=y+9;j<base-24;j+=34)for(let i=0;i<4;i++)if(rnd()>.25)s+=win2(x+i*w/4+w/16,j,w/8,18,rnd()>.68);return s}
+const sky=(a,b)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".75" stop-color="${b}"/><stop offset="1" stop-color="#07090f"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#ffc46b"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/></radialGradient></defs>${rect(-50,0,500,700,"url(#sk)")}`;
+const night=()=>{let s=sky("#060a1c","#2a3560");for(let i=0;i<60;i++)s+=`<circle class="star" style="animation-delay:${(rnd()*4).toFixed(1)}s" cx="${rnd()*400}" cy="${rnd()*240}" r="${rnd()+.3}" fill="#fff"/>`;return s+`<circle cx="335" cy="185" r="52" fill="#dfe8ff" opacity=".07"/><circle cx="335" cy="185" r="22" fill="#eef2ff"/><circle cx="328" cy="180" r="4" fill="#cdd6ee"/>`};
+const far=()=>{let s="";for(let x=-20;x<420;x+=52){const t=290+rnd()*50;s+=path(`M${x} 440V${t}l28-30 28 30v${440-t}z`,"#141a30");if(rnd()>.5)s+=rect(x+22,t+14,7,10,"#c99a55",'opacity=".7"')}return s};
+const ground=()=>path("M-50 430Q200 405 450 432V700H-50Z","#232c48")+path("M-50 470Q180 450 450 490V700H-50Z","#141a2c")+path("M-50 530Q220 505 450 545V700H-50Z","#0a0d17");
+const lamp=x=>glow(x,320,75,.55)+rect(x-2,322,4,130,"#05070d")+path(`M${x-9} 322l4-18h10l4 18z`,"#ffd58a")+path(`M${x-11} 304h22l-11-9z`,"#05070d");
+const church=(x,s=1)=>`<g transform="translate(${x} 440) scale(${s}) translate(0 -440)">${rect(30,290,110,150,"#1a2036")}${path("M24 292l61-55 61 55z","#0e1322")}${[48,78,108].map(i=>path(`M${i} 400v-55q10-22 20 0v55z`,"#e0a95c",'opacity=".75"')).join("")}${rect(-34,170,68,270,"#222a45")}${path("M-40 172L0 62l40 110z","#10162a")}${path("M-40 172L0 62l40 110","none",'stroke="#c9d6f5" stroke-width="3" opacity=".5"')}<path d="M0 62V40M-7 48h14" stroke="#d4af6a" stroke-width="2"/><circle cx="0" cy="215" r="17" fill="#f6dca0"/><path d="M0 215V203M0 215l-9 4" stroke="#222" stroke-width="2"/>${[260,320].map(y=>path(`M-9 ${y+30}v-25q9-16 18 0v25z`,"#0a0e1a")).join("")}</g>`;
+const clockface=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#d9cdae" stroke="#5a3b1e" stroke-width="${r/4}"/><path d="M${x} ${y}l${-r*.5} ${-r*.3}M${x} ${y}l${r*.62} ${-r*.36}" stroke="#1b1208" stroke-width="2"/>`;
+const interior=(a,b)=>sky(a,b)+path("M-50 455H450V700H-50Z","#1a0f08");
+const SCENES={
+ title:()=>night()+far()+church(240,.6)+house(-30,340,120,450)+house(300,350,130,450)+ground()+lamp(120),
+ 0:()=>night()+far()+church(285,.95)+house(-25,330,130,445)+ground()+path("M170 455l6-62q24-22 48 0l6 62z","#3b4464")+path("M176 393q24-22 48 0","none",'stroke="#dfe8ff" stroke-width="5"')+rect(184,406,32,3,"#111728")+rect(186,416,28,3,"#111728")+lamp(130),
+ 1:()=>night()+far()+church(190,1.45)+house(-60,360,120,455)+house(330,345,120,455)+ground()+lamp(322),
+ 2:()=>night()+far()+house(55,280,290,455,"#2a2433","#0d0a10")+path("M168 455v-58q32-36 64 0v58z","#120c08")+glow(200,420,55,.4)+ground()+lamp(40),
+ 3:()=>night()+far()+house(-40,350,130,450)+`<g transform="rotate(4 235 450)">${rect(195,200,80,250,"#283050")}${path("M185 204L235 130l50 74z","#10162a")}${path("M185 204L235 130l50 74","none",'stroke="#c9d6f5" stroke-width="4" opacity=".55"')}${[232,300,368].map((y,i)=>rect(226,y,18,26,i===1?"#ffc46b":"#090c16",'rx="8"')).join("")}${[215,260,305,350,395].map((y,i)=>rect(200+i*9,y,22,6,"#394267")).join("")}</g>`+path("M-20 455v-40h200v40z","#1d2440")+ground()+lamp(90),
+ 5:()=>night()+far()+rect(45,285,310,170,"#31293a")+path("M35 287L90 220h220l55 67z","#12131f")+path("M35 287L90 220h220l55 67","none",'stroke="#c9d6f5" stroke-width="3" opacity=".5"')+[0,1,2,3,4,5].map(i=>win2(66+i*48,306,24,36,i===4)+(i===2||i===3?"":win2(66+i*48,372,24,40,i===0))).join("")+path("M178 455v-70q22-24 44 0v70z","#140e0a")+ground()+lamp(380),
+ 6:()=>night()+far()+rect(50,300,300,155,"#2b3148")+path("M40 302l60-80h200l60 80z","#111523")+rect(250,300,70,100,"#343a55")+path("M245 302l40-45 40 45z","#111523")+[0,1,2].map(i=>win2(75+i*55,325,26,32,i===1)).join("")+win2(268,325,34,40,false)+path("M100 388h28v18q-14 18-28 0z","#8f7a52")+path("M108 394h12M114 388v26","none",'stroke="#31281a" stroke-width="2"')+Array.from({length:26},(_,i)=>rect(52+(i%9)*33,418+Math.floor(i/9)*13,30,11,"#3a4260",'rx="3"')).join("")+ground(),
+ workshop:()=>interior("#1c120c","#3a2416")+Array.from({length:22},(_,i)=>clockface(30+(i%6)*68+(i%2)*8,70+Math.floor(i/6)*68,13+rnd()*13)).join("")+rect(330,230,56,225,"#2e1b0e",'rx="6"')+clockface(358,265,19)+`<g class="pend">${rect(356,300,4,90,"#8a6a2f")}<circle cx="358" cy="395" r="12" fill="#d4af6a"/></g>`+glow(95,350,170,.55)+rect(20,400,260,16,"#4a2c15")+rect(40,416,12,60,"#2a180b")+rect(240,416,12,60,"#2a180b")+path("M80 400l10-48h26l10 48z","#d9a45a",'opacity=".9"')+path("M150 396h60v-7h-60z","#c9b98f"),
+ kitchen:()=>interior("#20150f","#4a2f1c")+rect(120,60,170,190,"#0c1330",'stroke="#2c1a0e" stroke-width="10"')+Array.from({length:30},()=>`<circle cx="${130+rnd()*150}" cy="${70+rnd()*170}" r="${1+rnd()*2}" fill="#dfe8ff" opacity=".7"/>`).join("")+path("M205 60v190M120 155h170","none",'stroke="#2c1a0e" stroke-width="6"')+glow(70,250,150,.6)+path("M40 215h60l-12-32H52z","#e8b366")+rect(68,215,4,210,"#2a180b")+path("M40 410h320l14 22H26z","#5a3720")+[150,240].map(x=>path(`M${x} 388h30v16q-15 14-30 0z`,"#d9d2c4")+`<path class="steam" d="M${x+12} 382q-10-14 0-26t0-26" fill="none" stroke="#fff" stroke-width="3" opacity=".3"/>`).join(""),
+ archive:()=>interior("#0e1014","#262019")+[0,1,2,3,4].map(r=>rect(0,95+r*76,400,8,"#3a2a18")+Array.from({length:11},(_,i)=>{const h=38+rnd()*26;return rect(6+i*36,95+r*76-h,31,h,["#5b4a32","#46513f","#533a34","#3b4458"][Math.floor(rnd()*4)],'rx="2"')+rect(12+i*36,95+r*76-h+10,19,9,"#cdbf9c",'opacity=".7"')}).join("")).join("")+path("M200 0l-95 455h190z","#ffd58a",'opacity=".09"')+glow(200,40,110,.6)
+};
+const art=(k,top=0)=>{R=String(k).split("").reduce((a,c)=>a*31+c.charCodeAt(0),11)%99991+1;return `<svg viewBox="0 ${top} 400 700" preserveAspectRatio="xMidYMin slice">${SCENES[k]()}</svg>`};
+function sceneKey(){if(title||!S)return"title";const s=STEPS[S.i];if(!s)return"kitchen";
+ if(["Die Werkstatt","Der Brief"].includes(s.h)||["clocks","drawer"].includes(s.f))return"workshop";
+ if(s.h==="Heddas Küche"||s.f==="receipt"||s.k==="verdict")return"kitchen";if(s.f==="archive")return"archive";
+ let c=0;for(let i=0;i<=S.i;i++)if(STEPS[i].k==="go")c=STEPS[i].c;return c===4?0:c}
+let curScene;function setScene(){const k=sceneKey();if(k===curScene)return;curScene=k;const box=$("#scene"),el=document.createElement("div");el.className="layer";el.innerHTML=art(k,k==="title"?40:k==="workshop"||k==="kitchen"||k==="archive"?0:110);box.append(el);while(box.children.length>2)box.firstChild.remove()}
+addEventListener("pointermove",e=>$("#scene").style.translate=`${(e.clientX/innerWidth-.5)*-14}px ${(e.clientY/innerHeight-.5)*-8}px`);
+
+// ---------- Porträts ----------
+const LOOK={nora:{skin:"#e6bf9d",hair:"#5a2f22",coat:"#35557a"},milan:{skin:"#d9ab85",hair:"#2b1d14",coat:"#4d6b45"},hall:{skin:"#dfb494",hair:"#8d8a85",coat:"#5b2930"},hedda:{skin:"#e2bda3",hair:"#cfc9d6",coat:"#6a4a7c"},elias:{skin:"#d8b091",hair:"#e8e6e0",coat:"#6b5326"},karl:{skin:"#dcb08c",hair:"#4a321f",coat:"#3f6460"},gerd:{skin:"#d6ab8a",hair:"#1d1712",coat:"#4a3a30"}};
+let uid=0;
+face=(w,size=64)=>{const L=LOOK[w],c=INFO[w][2],u="p"+(uid++),old=["hall","hedda","elias"].includes(w),line=(d,col="#3a2418",sw=1.6,o=1)=>path(d,"none",`stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${o}"`);
+ const back={nora:path("M27 50Q24 14 60 13t33 37q4 30-4 48H31q-8-18-4-48z",L.hair),hedda:`<circle cx="60" cy="18" r="13" fill="${L.hair}"/>`}[w]||"";
+ const hair={nora:path("M31 52Q30 20 62 20q28 2 28 32-10-4-16-18-14 16-43 18z",L.hair),milan:path("M32 48Q28 18 58 17q34-6 31 33-5-14-12-16-18 8-45 14z",L.hair),hall:path("M32 50q-2-16 6-24 6 6 0 14l-2 14zm56 0q2-16-6-24-6 6 0 14l2 14z",L.hair)+line("M40 27q20-10 40 0",L.hair,3),hedda:path("M31 52Q28 22 60 22t29 30Q76 30 60 34 44 30 31 52z",L.hair),elias:path("M31 54Q24 22 50 22q-10 10-12 30zm58 0q7-32-19-32 10 10 12 30z",L.hair),karl:path("M32 46Q34 18 64 20q26 2 25 30-12-20-30-16-18 2-27 12z",L.hair),gerd:path("M32 48q0-28 30-28t27 28q-6-18-27-20-22 2-30 20z",L.hair)}[w];
+ const extra={hall:line("M40 55h16v11H40zM64 55h16v11H64zM56 58h8","#1a1a1a",2.2),elias:path("M38 70q4 34 22 34t22-34q-8 12-22 9-14 3-22-9z",L.hair)+line("M48 75q12-7 24 0",L.hair,4),gerd:path("M50 73q10-6 20 0-10 3-20 0z",L.hair),milan:line("M38 94q22 16 44 0","#2e4229",6)}[w]||"";
+ return `<svg class="portrait" width="${size}" height="${size}" viewBox="0 0 120 120" style="border-color:${c}"><defs><radialGradient id="${u}b" cx=".7" cy=".2" r="1"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="#0c101d"/></radialGradient><linearGradient id="${u}s"><stop offset=".45" stop-color="#000" stop-opacity=".28"/><stop offset=".75" stop-color="#000" stop-opacity="0"/></linearGradient></defs>${rect(0,0,120,120,`url(#${u}b)`)}<g class="breathe">${back}${path("M12 122q4-30 36-34h24q32 4 36 34z",L.coat)}${path("M48 88l12 20 12-20-6-4H54z","#e9e2d2")}${rect(51,72,18,18,L.skin)}${path("M32 52q0-28 28-28t28 28q0 40-28 42-28-2-28-42z",L.skin)}${path("M32 52q0-28 28-28t28 28q0 40-28 42-28-2-28-42z",`url(#${u}s)`)}<g class="eyes">${[48,72].map(x=>`<ellipse cx="${x}" cy="60" rx="4.6" ry="3" fill="#fff"/><circle cx="${x}" cy="60" r="2.3" fill="#241710"/>`).join("")}</g>${line("M41 52q7-4 13 0M66 52q6-4 13 0",L.hair==="#e8e6e0"?"#bbb":L.hair,3)}${line("M60 62q-2 9-4 11 3 2 7 0","#9a6a4c")}${line(w==="hall"?"M50 80q11 5 21-3":w==="milan"?"M51 82q9-3 18 0":"M50 80q10 6 20 0","#8c3f37",2.4)}${old?line("M38 66l5 3M82 66l-5 3M47 44q13-4 26 0M44 76l3 8M76 76l-3 8","#8b5f45",1,.7):""}${hair}${extra}</g></svg>`};
+
+// ---------- Klang: Wind, Fläche, Uhrenticken, Glocke (alles erzeugt, keine Dateien) ----------
+let amb,tickT,muted=store.get("sa_mute",false);
+function startAudio(){if(amb||muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const m=ac.createGain();m.gain.setValueAtTime(0,ac.currentTime);m.gain.linearRampToValueAtTime(1,ac.currentTime+4);m.connect(ac.destination);
+ const buf=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}
+ const n=ac.createBufferSource(),f=ac.createBiquadFilter(),ng=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();n.buffer=buf;n.loop=true;f.type="lowpass";f.frequency.value=420;ng.gain.value=.12;lfo.frequency.value=.09;lg.gain.value=220;lfo.connect(lg).connect(f.frequency);n.connect(f).connect(ng).connect(m);n.start();lfo.start();
+ const pg=ac.createGain();pg.gain.value=.014;pg.connect(m);[110,164.8,220.6,261.6].forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.createOscillator(),ag=ac.createGain();o.type="triangle";o.frequency.value=q;g.gain.value=.5;a.frequency.value=.05+i*.031;ag.gain.value=.5;a.connect(ag).connect(g.gain);o.connect(g).connect(pg);o.start();a.start()});
+ amb=m;let k=0;tickT=setInterval(()=>{if(!muted&&curScene==="workshop"&&!document.hidden)sound(k++%2?1900:1500,.025,"square",.012)},1000)}catch(e){}}
+const bell=()=>{if(muted)return;[[196,.09],[392,.05],[466,.03],[587,.025],[784,.012]].forEach(([f,v])=>sound(f,3.2,"sine",v))};
+const _sound=sound;sound=(...a)=>{if(!muted)_sound(...a)};
+document.addEventListener("pointerdown",startAudio);
+document.addEventListener("visibilitychange",()=>{if(ac)document.hidden?ac.suspend():muted||ac.resume()});
+$("#snd").onclick=()=>{muted=!muted;store.set("sa_mute",muted);$("#snd").textContent=muted?"🔇":"🔊";if(muted)ac?.suspend();else{ac?.resume();startAudio()}};
+$("#snd").textContent=muted?"🔇":"🔊";
+
+// ---------- Kapitelblende ----------
+let lastCard=-1;function chapterCard(s){if(lastCard===S.i)return;lastCard=S.i;const el=$("#cine");el.innerHTML=`${art(s.c===4?0:s.c)}<div><p class="kick">Kapitel ${chapter()} von 7</p><h1>${s.h}</h1><p class="kick">${PL[s.c][0].split(",")[0].split(" (")[0]}</p></div>`;el.className="on";bell();const off=()=>{el.className="";el.onclick=null};el.onclick=off;clearTimeout(el.t);el.t=setTimeout(off,3200)}
+const _scr=scr;scr=h=>{_scr(h);setScene()};
+const _travel=travel;travel=s=>{_travel(s);$(".scr h2").insertAdjacentHTML("beforebegin",'<div class="vista"></div>');chapterCard(s)};
+const _text=text;text=s=>{_text(s);$(".scr h2").insertAdjacentHTML("beforebegin",'<div class="vista"></div>')};
+const _talk=talk;talk=s=>{_talk(s);const p=$(".scr .portrait");p.setAttribute("width",116);p.setAttribute("height",116);p.parentElement.insertAdjacentHTML("beforebegin",'<div class="vista small"></div>')};
+home();
+</script>
+</body>
+</html>
