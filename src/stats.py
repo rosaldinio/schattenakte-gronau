@@ -20,3 +20,9 @@ rep('S.hints++;save();','S.hints++;save();ST("hinweis",{f:key,nr:n+1});')
 rep('function end(){','function end(){if(!S.ended){S.ended=Date.now();save();ST("ende",{punkte:points(),hinweise:S.hints,fehler:S.errors,minuten:Math.round((S.ended-S.t0)/60000),wahl:S.end})}')
 rep('$("#n").onclick=()=>{S=null;store.set("sa2",null);home()}}','$("#n").onclick=()=>{S=null;store.set("sa2",null);home()};highscoreEnd()}')
 rep('$("#start").onclick=()=>begin(false);','homeExtras();$("#start").onclick=()=>begin(false);')
+
+# Nur noch ein Modus: kein Sofa-Knopf, keine alten Sofa-Spielstände
+rep('>Neuer Fall (vor Ort)</button><button class="ghost" id="demo">Neuer Fall vom Sofa aus</button>','>Neuer Fall</button>')
+rep('$("#demo").onclick=()=>begin(true);','')
+rep('after=$("#demo")','after=$("#start")')
+rep('home();\n</script>','if(S?.demo){S=null;store.set("sa2",null)}\nhome();\n</script>')
