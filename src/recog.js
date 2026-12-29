@@ -28,7 +28,9 @@ function score(ref,fr){const m=match(ref,fr);if(m.length<10)return 0;let best=0,
  for(let it=0;it<1500;it++){const s=new Set([pick(),pick(),pick(),pick()]);if(s.size<4)continue;const M=[];for(const [a,b] of s){M.push([a.x,a.y,1,0,0,0,-a.x*b.x,-a.y*b.x,b.x],[0,0,0,a.x,a.y,1,-a.x*b.y,-a.y*b.y,b.y])}const H=solve(M);if(!H||!sane(H,ref,fr))continue;
   const cells=new Set();let n=0;for(const [a,b] of m){const [x,y]=map(H,a.x,a.y);if(Math.hypot(x-b.x,y-b.y)<5){n++;cells.add((b.x/32|0)+"_"+(b.y/32|0))}}if(cells.size>=6&&n>best)best=n}
  return best}
-return{ref:img=>features(img,img.naturalWidth||img.width,img.naturalHeight||img.height,420,[1,.75,.56,.42],350),
+// Ausschnitt aus der Bildmitte ("digitaler Zoom"), falls das Objekt im Bild zu klein ist
+function zoom(src,w,h,z){const c=document.createElement("canvas");c.width=Math.round(w*z);c.height=Math.round(h*z);c.getContext("2d").drawImage(src,(w-c.width)/2,(h-c.height)/2,c.width,c.height,0,0,c.width,c.height);return c}
+return{zoom,ref:img=>features(img,img.naturalWidth||img.width,img.naturalHeight||img.height,420,[1,.75,.56,.42],350),
       frame:(src,w,h)=>features(src,w,h,480,[1,.7],350),score,NEED:16}})();
 
 const REFC={};
@@ -39,7 +41,7 @@ const _scan=scan;scan=s=>{_scan(s);const key=s.c===4?0:s.c;if(S.demo||!REFS[key]
  const thumb=document.createElement("div");thumb.className="sought";thumb.innerHTML=`<img src="${REFS[key][0]}" alt=""><span>Gesucht</span>`;cam.before(thumb);
  let done=false,hits=0;const meter=document.createElement("div");meter.className="meter";meter.innerHTML="<i></i>";cam.after(meter);const bar=meter.firstChild;
  const found=()=>{if(done)return;done=true;shot.disabled=true;shot.textContent="Erkannt!";bar.style.width="100%";cam.classList.add("scan");cam.insertAdjacentHTML("beforeend",'<div class="beam"></div>');win();later(next,1600)};
- const check=async(src,w,h)=>{const refs=await refFor(key),fr=RC.frame(src,w,h);let n=0;for(const r of refs){n=Math.max(n,RC.score(r,fr));if(n>=RC.NEED)break}bar.style.width=Math.min(100,n/RC.NEED*100)+"%";return n>=RC.NEED};
+ const check=async(src,w,h)=>{const refs=await refFor(key);let n=0;for(const z of [1,.55]){const c=z<1?RC.zoom(src,w,h,z):src,fr=RC.frame(c,Math.round(w*z),Math.round(h*z));for(const r of refs){n=Math.max(n,RC.score(r,fr));if(n>=RC.NEED)break}if(n>=RC.NEED)break}bar.style.width=Math.min(100,n/RC.NEED*100)+"%";return n>=RC.NEED};
  const loop=async()=>{if(done||!v.isConnected)return;if(stream&&v.videoWidth){shot.disabled=true;shot.textContent="Suche läuft …";hits=await check(v,v.videoWidth,v.videoHeight)?hits+1:0;if(!v.isConnected)return;if(hits>=2){v.pause();return found()}}later(loop,350)};
  shot.textContent="Foto aufnehmen";shot.onclick=()=>f.click();
  f.onchange=async()=>{const file=f.files[0];if(!file)return;const i=new Image();i.src=URL.createObjectURL(file);await i.decode();if(await check(i,i.naturalWidth,i.naturalHeight))found();else toast("Noch nicht erkannt. Näher ran, gerade halten.")};
