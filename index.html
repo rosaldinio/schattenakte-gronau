@@ -130,6 +130,7 @@ body.home .wappen{width:88px;margin:12px auto}body.home #snd{opacity:.9}
 .row.drag{border-color:var(--gold2);box-shadow:0 0 18px #d4af6a88;transform:scale(1.02)}
 .row .mv button{color:var(--gold2)!important;background:#141a2a!important}
 </style>
+<style>.cam img.overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.3;pointer-events:none;z-index:1}.cam b{z-index:2}.cam{max-height:60vh;width:100%}</style>
 <main id="app"></main>
 <div id="toast" role="status"></div>
 <button id="news" aria-live="polite" hidden></button>
@@ -1190,11 +1191,14 @@ return{zoom,ref:img=>features(img,img.naturalWidth||img.width,img.naturalHeight|
 const REFC={};
 async function refFor(k){if(!REFC[k]){REFC[k]=[];for(const u of REFS[k]){const i=new Image();i.src=u;await i.decode();REFC[k].push(RC.ref(i))}}return REFC[k]}
 const _scan=scan;scan=s=>{_scan(s);const key=s.c===4?0:s.c;if(S.demo||!REFS[key])return;
- const cam=$("#cam"),v=cam.querySelector("video"),f=$("#file"),shot=$("#shot"),info=shot.parentElement.querySelector("p.mut");
+ const cam=$("#cam"),v=cam.querySelector("video"),f=$("#file"),shot=$("#shot"),info=shot.parentElement.querySelector("p.mut"),front=({0:0,1:2,2:0,3:0,5:0,6:1})[key]||0;
  info.textContent="Richtet die Kamera auf euer Ziel. Bitte keine Personen aufnehmen.";
- const thumb=document.createElement("div");thumb.className="sought";thumb.innerHTML=`<img src="${REFS[key][0]}" alt=""><span>Gesucht</span>`;cam.before(thumb);
+ const thumb=document.createElement("div");thumb.className="sought";thumb.innerHTML=`<img src="${REFS[key][front]}" alt=""><span>Gesucht</span>`;cam.before(thumb);
+ const guide=document.createElement("img");guide.className="overlay";guide.alt="";guide.src=REFS[key][front];guide.hidden=true;cam.append(guide);
+ const tog=document.createElement("button");tog.className="ghost";tog.id="tog";tog.hidden=true;tog.textContent="Vorlage ausblenden";shot.after(tog);tog.onclick=()=>{guide.hidden=!guide.hidden;thumb.hidden=!guide.hidden;tog.textContent=guide.hidden?"Vorlage einblenden":"Vorlage ausblenden"};
+ v.addEventListener("playing",()=>{if(done)return;guide.hidden=tog.hidden=false;thumb.hidden=true;info.textContent="Haltet das Handy so, dass sich die blasse Vorlage mit eurem Ziel deckt. Bitte keine Personen aufnehmen."},{once:true});
  let done=false,hits=0;const meter=document.createElement("div");meter.className="meter";meter.innerHTML="<i></i>";cam.after(meter);const bar=meter.firstChild;
- const found=()=>{if(done)return;done=true;shot.disabled=true;shot.textContent="Erkannt!";bar.style.width="100%";cam.classList.add("scan");cam.insertAdjacentHTML("beforeend",'<div class="beam"></div>');win();later(next,1600)};
+ const found=()=>{if(done)return;done=true;guide.hidden=tog.hidden=true;shot.disabled=true;shot.textContent="Erkannt!";bar.style.width="100%";cam.classList.add("scan");cam.insertAdjacentHTML("beforeend",'<div class="beam"></div>');win();later(next,1600)};
  const check=async(src,w,h)=>{const refs=await refFor(key);let n=0;for(const z of [1,.55]){const c=z<1?RC.zoom(src,w,h,z):src,fr=RC.frame(c,Math.round(w*z),Math.round(h*z));for(const r of refs){n=Math.max(n,RC.score(r,fr));if(n>=RC.NEED)break}if(n>=RC.NEED)break}bar.style.width=Math.min(100,n/RC.NEED*100)+"%";return n>=RC.NEED};
  const loop=async()=>{if(done||!v.isConnected)return;if(stream&&v.videoWidth){shot.disabled=true;shot.textContent="Suche läuft …";hits=await check(v,v.videoWidth,v.videoHeight)?hits+1:0;if(!v.isConnected)return;if(hits>=2){v.pause();return found()}}later(loop,350)};
  shot.textContent="Foto aufnehmen";shot.onclick=()=>f.click();

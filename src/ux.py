@@ -91,3 +91,11 @@ body.home .wappen{width:88px;margin:12px auto}body.home #snd{opacity:.9}
 </style>
 '''
 rep('<main id="app"></main>',CSS+'<main id="app"></main>')
+
+# Vorlage: blasses Frontalfoto über dem Livebild zum Ausrichten
+FRONT='{0:0,1:2,2:0,3:0,5:0,6:1}'  # je Ort das frontalste Referenzfoto
+rep('<img src="${REFS[key][0]}" alt=""><span>Gesucht</span>`;cam.before(thumb);',
+ '<img src="${REFS[key][front]}" alt=""><span>Gesucht</span>`;cam.before(thumb);\n const guide=document.createElement("img");guide.className="overlay";guide.alt="";guide.src=REFS[key][front];guide.hidden=true;cam.append(guide);\n const tog=document.createElement("button");tog.className="ghost";tog.id="tog";tog.hidden=true;tog.textContent="Vorlage ausblenden";shot.after(tog);tog.onclick=()=>{guide.hidden=!guide.hidden;thumb.hidden=!guide.hidden;tog.textContent=guide.hidden?"Vorlage einblenden":"Vorlage ausblenden"};\n v.addEventListener("playing",()=>{if(done)return;guide.hidden=tog.hidden=false;thumb.hidden=true;info.textContent="Haltet das Handy so, dass sich die blasse Vorlage mit eurem Ziel deckt. Bitte keine Personen aufnehmen."},{once:true});')
+rep('info=shot.parentElement.querySelector("p.mut");','info=shot.parentElement.querySelector("p.mut"),front=('+FRONT+')[key]||0;')
+rep('done=true;shot.disabled=true;','done=true;guide.hidden=tog.hidden=true;shot.disabled=true;')
+rep('<main id="app"></main>','<style>.cam img.overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.3;pointer-events:none;z-index:1}.cam b{z-index:2}.cam{max-height:60vh;width:100%}</style>\n<main id="app"></main>')
