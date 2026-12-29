@@ -26,3 +26,8 @@ rep('>Neuer Fall (vor Ort)</button><button class="ghost" id="demo">Neuer Fall vo
 rep('$("#demo").onclick=()=>begin(true);','')
 rep('after=$("#demo")','after=$("#start")')
 rep('home();\n</script>','if(S?.demo){S=null;store.set("sa2",null)}\nhome();\n</script>')
+
+# Startseite entrümpelt: kein "Fall neu starten", kein Spielleiter-Menü, keine selbst gesetzten Orte
+rep('<button class="ghost" id="restart">↺ Fall neu starten</button>','')
+a=h.index('<details><summary>Spielleiter</summary>'); b=h.index('</details>',a)+len('</details>'); h=h[:a]+h[b:]
+rep('const spots=store.get("sa_spots2",{});','const spots={};')
