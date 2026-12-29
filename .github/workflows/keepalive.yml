@@ -1,0 +1,24 @@
+name: Datenbank wach halten
+on:
+  schedule:
+    - cron: '17 5 * * *'   # täglich, Zeit in UTC
+  workflow_dispatch:        # auch von Hand startbar
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Datenbank anfragen
+        run: |
+          node -e '
+            global.window = {}; require("./config.js");
+            const { url, key } = window.SA_CONFIG;
+            if (!url || !key) { console.log("config.js noch leer, nichts zu tun."); process.exit(0); }
+            const headers = { apikey: key, "Content-Type": "application/json" };
+            if (key.startsWith("eyJ")) headers.Authorization = "Bearer " + key;
+            fetch(url.replace(/\/+$/, "") + "/rest/v1/rpc/top_scores", { method: "POST", headers, body: "{\"n\":1}" })
+              .then(r => { console.log("Antwort:", r.status); if (!r.ok) process.exit(1); })
+              .catch(e => { console.log(e.message); process.exit(1); });
+          '

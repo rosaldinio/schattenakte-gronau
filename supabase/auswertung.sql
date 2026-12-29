@@ -45,3 +45,7 @@ from events where not demo and data ? 'f' group by 1 order by 3 desc;
 -- delete from events where player = 'HIER DIE ID';
 -- Alte Daten löschen (mindestens alle 12 Monate)
 -- delete from events where created < now() - interval '12 months';
+
+-- Zurückgehaltene Highscore-Einträge ansehen
+select id, created, name, points, minutes, grund from scores where not ok order by created desc;
+-- Freigeben (Nummer einsetzen):  update scores set ok = true where id = 0;
