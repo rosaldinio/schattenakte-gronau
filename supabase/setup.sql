@@ -84,6 +84,10 @@ begin
   dauer := greatest(1, round(extract(epoch from ende - beginn) / 60))::int;
   if orte < 7 then gruende := gruende || format('nur %s von 7 Orten per GPS', orte); end if;
   if ende - beginn < interval '25 minutes' then gruende := gruende || format('nur %s Minuten', dauer); end if;
+  if exists (select 1 from public.events where run = p_run and type in ('start','ende')
+             and abs(extract(epoch from created - ts)) > 600) then
+    gruende := gruende || 'Start oder Ende verspätet übertragen'::text;
+  end if;
   if exists (select 1 from public.events where player = p and run <> p_run and type = 'ende' and created < ende) then
     gruende := gruende || 'Fall vorher schon einmal gelöst'::text;
   end if;
@@ -98,12 +102,17 @@ revoke all on function public.submit_score(uuid, text) from public;
 grant execute on function public.submit_score(uuid, text) to anon;
 
 -- Öffentliche Bestenliste: nur geprüfte Einträge.
+-- Wertung = Punkte minus Zeitabzug: 60 Minuten frei, danach 2 Punkte je Minute, höchstens 400.
+-- Gleiche Wertung: die kürzere Zeit liegt vorn. (Dieselben Werte stehen im Spiel.)
 drop function if exists public.top_scores(int);
 create function public.top_scores(n int default 20)
-returns table (run uuid, name text, points int)
+returns table (run uuid, name text, points int, minutes int)
 language sql stable security definer set search_path = '' as $$
-  select s.run, s.name, s.points from public.scores s where s.ok
-  order by s.points desc, s.created asc
+  select s.run, s.name,
+         greatest(0, s.points - least(400, greatest(0, s.minutes - 60) * 2))::int as wertung,
+         s.minutes
+  from public.scores s where s.ok
+  order by wertung desc, s.minutes asc, s.created asc
   limit least(greatest(n, 1), 100)
 $$;
 revoke all on function public.top_scores(int) from public;

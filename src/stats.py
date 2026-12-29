@@ -1,6 +1,6 @@
 # Statistik und Highscore einhängen
 rep('\nhome();\n</script>','\n'+open('stats.js').read()+'home();\n</script>')
-rep('<main id="app"></main>','<style>.hs{margin:10px 0 0 26px;padding:0}.hs li{padding:6px 0;border-bottom:1px solid var(--line)}.hs li span{display:inline-block;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.hs li b{float:right;color:var(--gold2)}.hs li.me{color:var(--gold2);font-weight:700}</style>\n<main id="app"></main>\n<script src="config.js"></script>')
+rep('<main id="app"></main>','<style>.hs{margin:10px 0 0 26px;padding:0}.hs li{padding:6px 0;border-bottom:1px solid var(--line)}.hs li span{display:inline-block;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.hs li b{float:right;color:var(--gold2)}.hs li small{float:right;margin-right:12px;opacity:.65;font-weight:400}.hs li.me{color:var(--gold2);font-weight:700}</style>\n<main id="app"></main>\n<script src="config.js"></script>')
 # Start: erst fragen, dann spielen
 rep('const start=demo=>{S=fresh(demo);save();title=false;sound(220,.6,"triangle");render()};','const start=demo=>askConsent(()=>{S=fresh(demo);S.run=uuid();save();title=false;ST("start");sound(220,.6,"triangle");render()});')
 
@@ -31,3 +31,15 @@ rep('home();\n</script>','if(S?.demo){S=null;store.set("sa2",null)}\nhome();\n</
 rep('<button class="ghost" id="restart">↺ Fall neu starten</button>','')
 a=h.index('<details><summary>Spielleiter</summary>'); b=h.index('</details>',a)+len('</details>'); h=h[:a]+h[b:]
 rep('const spots=store.get("sa_spots2",{});','const spots={};')
+
+# Titelseite: Wappen zwischen Ort und Falltitel
+a=h.index('<div class="case">Die stehenden Uhren</div>'); b=h.index('<img class="wappen"',a); c=h.index('>',b)+1
+h=h[:a]+h[b:c]+h[a:b]+h[c:]
+
+# Spielzeit zählt mit (gleiche Werte wie in supabase/setup.sql)
+rep('const START=1000,HINT=60,MISS=25;','const START=1000,HINT=60,MISS=25,FREI=60,PROMIN=2,ZMAX=400;\nconst zeitAbzug=m=>Math.min(ZMAX,Math.max(0,m-FREI)*PROMIN);')
+rep('const min=Math.max(1,Math.round((Date.now()-S.t0)/60000)),score=points(),','const min=Math.max(1,Math.round((S.ended-S.t0)/60000)),zeit=zeitAbzug(min),score=Math.max(0,points()-zeit),')
+rep('<br>Spielzeit ${min} Minuten (zählt nicht)','<br>Spielzeit ${min} Minuten = −${zeit}')
+rep('jeder Fehlversuch 25. Am Ende','jeder Fehlversuch 25. Die erste Stunde ist frei, danach kostet jede Minute 2 (höchstens 400). Am Ende')
+rep('Ein Stadtkrimi an echten Orten:','Ein Mini-Stadtkrimi an echten Orten:')
+rep('<main id="app"></main>','<style>.case{margin-top:0!important;margin-bottom:14px!important}</style>\n<main id="app"></main>')
