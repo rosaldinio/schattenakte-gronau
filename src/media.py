@@ -113,7 +113,7 @@ h=h.replace('52.0855379,9.7767018','52.0855416,9.7767112')  # Bockhof II, neu ve
 # Gedenkstein abgebaut (Bauarbeiten an der Kirche) -> Glockenspiel
 assert h.count('["Gedenkstein am Marktplatz",52.0844567,9.7756628]')==2
 h=h.replace('["Gedenkstein am Marktplatz",52.0844567,9.7756628]','["Glockenspiel",52.0846477,9.7752015]')
-rep('"Auf dem Marktplatz an St. Matthäi erinnert ein Gedenkstein an den 700. Geburtstag der Stadt."','"An einem dunklen Mast neben dem Fachwerkhaus hängen die Glocken des Glockenspiels in drei Etagen übereinander."')
+rep('"Auf dem Marktplatz an St. Matthäi erinnert ein Gedenkstein an den 700. Geburtstag der Stadt."','"Das Glockenspiel an der Ecke des Bürgerbüros stiftete das Überlandwerk Leinetal zu seinem hundertjährigen Bestehen (1903–2003)."')
 rep('"Zurück am Markt, wo alles begann."','"Zurück am Glockenspiel, wo alles begann."')
 rep('Nora Thorn trifft euch am Markt,','Nora Thorn trifft euch am Glockenspiel,')
 rep('alle an den Gedenkstein zu rufen,','alle zum Glockenspiel zu rufen,')
