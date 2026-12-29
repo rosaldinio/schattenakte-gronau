@@ -32,14 +32,14 @@ return{ref:img=>features(img,img.naturalWidth||img.width,img.naturalHeight||img.
       frame:(src,w,h)=>features(src,w,h,480,[1,.7],350),score,NEED:16}})();
 
 const REFC={};
-async function refFor(k){if(!REFC[k]){const i=new Image();i.src=REFS[k];await i.decode();REFC[k]=RC.ref(i)}return REFC[k]}
+async function refFor(k){if(!REFC[k]){REFC[k]=[];for(const u of REFS[k]){const i=new Image();i.src=u;await i.decode();REFC[k].push(RC.ref(i))}}return REFC[k]}
 const _scan=scan;scan=s=>{_scan(s);const key=s.c===4?0:s.c;if(S.demo||!REFS[key])return;
  const cam=$("#cam"),v=cam.querySelector("video"),f=$("#file"),shot=$("#shot"),info=shot.parentElement.querySelector("p.mut");
  info.textContent="Richtet die Kamera auf euer Ziel. Bitte keine Personen aufnehmen.";
- const thumb=document.createElement("div");thumb.className="sought";thumb.innerHTML=`<img src="${REFS[key]}" alt=""><span>Gesucht</span>`;cam.before(thumb);
+ const thumb=document.createElement("div");thumb.className="sought";thumb.innerHTML=`<img src="${REFS[key][0]}" alt=""><span>Gesucht</span>`;cam.before(thumb);
  let done=false,hits=0;const meter=document.createElement("div");meter.className="meter";meter.innerHTML="<i></i>";cam.after(meter);const bar=meter.firstChild;
  const found=()=>{if(done)return;done=true;shot.disabled=true;shot.textContent="Erkannt!";bar.style.width="100%";cam.classList.add("scan");cam.insertAdjacentHTML("beforeend",'<div class="beam"></div>');win();later(next,1600)};
- const check=async(src,w,h)=>{const n=RC.score(await refFor(key),RC.frame(src,w,h));bar.style.width=Math.min(100,n/RC.NEED*100)+"%";return n>=RC.NEED};
+ const check=async(src,w,h)=>{const refs=await refFor(key),fr=RC.frame(src,w,h);let n=0;for(const r of refs){n=Math.max(n,RC.score(r,fr));if(n>=RC.NEED)break}bar.style.width=Math.min(100,n/RC.NEED*100)+"%";return n>=RC.NEED};
  const loop=async()=>{if(done||!v.isConnected)return;if(stream&&v.videoWidth){shot.disabled=true;shot.textContent="Suche läuft …";hits=await check(v,v.videoWidth,v.videoHeight)?hits+1:0;if(!v.isConnected)return;if(hits>=2){v.pause();return found()}}later(loop,350)};
  shot.textContent="Foto aufnehmen";shot.onclick=()=>f.click();
  f.onchange=async()=>{const file=f.files[0];if(!file)return;const i=new Image();i.src=URL.createObjectURL(file);await i.decode();if(await check(i,i.naturalWidth,i.naturalHeight))found();else toast("Noch nicht erkannt. Näher ran, gerade halten.")};

@@ -108,5 +108,16 @@ rep('return show("?","Ziel noch nicht vermessen");','return sk(),show("?","Ziel 
 rep('return show("✕","GPS braucht HTTPS");','return sk(),show("✕","GPS braucht HTTPS");\n if(!S.demo)later(sk,180000);')
 rep('if(m<=RADIUS&&','if(m<=40&&!near){near=true;later(sk,45000)}if(m<=RADIUS&&')
 rep('()=>show("✕","Standort nicht freigegeben"),{enableHighAccuracy:true})','e=>{if(e.code!==1)return;sk();show("✕","Standort nicht freigegeben")},{enableHighAccuracy:true})')
+# Gedenkstein abgebaut (Bauarbeiten an der Kirche) -> Glockenspiel
+assert h.count('["Gedenkstein am Marktplatz",52.0844567,9.7756628]')==2
+h=h.replace('["Gedenkstein am Marktplatz",52.0844567,9.7756628]','["Glockenspiel",52.0855278,9.7766944]')
+rep('"Auf dem Marktplatz an St. Matthäi erinnert ein Gedenkstein an den 700. Geburtstag der Stadt."','"An einem dunklen Mast neben dem Fachwerkhaus hängen die Glocken des Glockenspiels in drei Etagen übereinander."')
+rep('"Zurück am Markt, wo alles begann."','"Zurück am Glockenspiel, wo alles begann."')
+rep('Nora Thorn trifft euch am Markt,','Nora Thorn trifft euch am Glockenspiel,')
+rep('alle an den Gedenkstein zu rufen,','alle zum Glockenspiel zu rufen,')
+rep('Marktplatz · St. Matthäi','Glockenspiel · St. Matthäi')
+rep('path("M170 455l6-62q24-22 48 0l6 62z","#3b4464")+path("M176 393q24-22 48 0","none",\'stroke="#dfe8ff" stroke-width="5"\')+rect(184,406,32,3,"#111728")+rect(186,416,28,3,"#111728")',
+    'rect(196,262,8,193,"#2c3450")+path("M197 262h6l-3-16z","#2c3450")+[[292,9],[332,11],[374,13]].map(([y,r])=>rect(200-r*3,y-r-9,r*6,5,"#3b4464")+[-2,0,2].map(k=>path(`M${200+k*r*1.15-r} ${y+4}q${r*.35} ${-r*.5} ${r*.35} ${-r*.9}a${r*.65} ${r*.65} 0 0 1 ${r*1.3} 0q0 ${r*.4} ${r*.35} ${r*.9}z`,"#8a7a55")).join("")).join("")')
+h=h.replace('"sa_spots"','"sa_spots2"')  # alte, selbst gespeicherte Gedenkstein-Position verwerfen
 open('../index.html','w').write(h)
 print(len(h)//1024,'KB')
